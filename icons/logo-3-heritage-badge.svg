@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shieldBg3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#022c22" />
+    </linearGradient>
+    <linearGradient id="sunGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- شێوەی قەڵغانی فەرمی (Shield) -->
+  <path d="M 250 30 Q 430 30 430 180 Q 430 360 250 470 Q 70 360 70 180 Q 70 30 250 30 Z" fill="url(#shieldBg3)" stroke="#10b981" stroke-width="8" />
+  <path d="M 250 48 Q 410 48 410 185 Q 410 345 250 450 Q 90 345 90 185 Q 90 48 250 48 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity="0.7" />
+
+  <!-- تیشکەکانی خۆری 21 پەڕەی کوردستان -->
+  <g transform="translate(250, 165)">
+    <circle cx="0" cy="0" r="42" fill="url(#sunGrad3)" />
+    <!-- تیشکەکان -->
+    <path d="M 0 -60 L 5 -46 L -5 -46 Z" fill="#f59e0b" />
+    <path d="M 0 60 L 5 46 L -5 46 Z" fill="#f59e0b" />
+    <path d="M -60 0 L -46 5 L -46 -5 Z" fill="#f59e0b" />
+    <path d="M 60 0 L 46 5 L 46 -5 Z" fill="#f59e0b" />
+    <path d="M -42 -42 L -30 -38 L -38 -30 Z" fill="#f59e0b" />
+    <path d="M 42 42 L 30 38 L 38 30 Z" fill="#f59e0b" />
+    <path d="M 42 -42 L 30 -38 L 38 -30 Z" fill="#f59e0b" />
+    <path d="M -42 42 L -30 38 L -38 30 Z" fill="#f59e0b" />
+  </g>
+
+  <!-- لوتکەی چیای بەرزی قەندیل و هەڵگورد -->
+  <polygon points="120,290 250,165 380,290" fill="#047857" opacity="0.9" />
+  <polygon points="250,165 210,215 235,205 250,225 265,205 290,215" fill="#ffffff" />
+
+  <!-- کەپری دارینی قەشەنگ بە مێز و سایەبان -->
+  <g transform="translate(190, 240)">
+    <!-- پایەی دارین -->
+    <line x1="20" y1="50" x2="20" y2="95" stroke="#78350f" stroke-width="5" />
+    <line x1="100" y1="50" x2="100" y2="95" stroke="#78350f" stroke-width="5" />
+    <line x1="60" y1="50" x2="60" y2="95" stroke="#78350f" stroke-width="5" />
+    <!-- مێزی خێزانی -->
+    <rect x="10" y="45" width="100" height="8" rx="3" fill="#b45309" />
+    <!-- سایەبانی کەپر بە ڕەنگی سەوز و سپی -->
+    <path d="M 60 10 L 0 50 L 120 50 Z" fill="#10b981" />
+    <polygon points="60,10 40,50 80,50" fill="#ffffff" opacity="0.9" />
+  </g>
+
+  <!-- ڕووباری فێنک بە ڕەنگی فێرۆزەیی -->
+  <path d="M 100 350 Q 250 310 400 350 L 390 385 Q 250 345 110 385 Z" fill="#06b6d4" />
+  <path d="M 125 380 Q 250 350 375 380" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" />
+
+  <!-- نوسینی فەرمی کورد کەپر -->
+  <text x="250" y="420" font-family="'Vazirmatn', sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle">
+    کورد کەپر
+  </text>
+  <text x="250" y="442" font-family="'Vazirmatn', sans-serif" font-size="12" font-weight="700" fill="#f59e0b" text-anchor="middle" letter-spacing="2">
+    پلاتفۆرمی فەرمی گەشتیاری
+  </text>
+</svg>

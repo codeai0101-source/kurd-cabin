@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هەڵبژاردنی لۆگۆی فەرمی | کورد کەپر (Kurd Cabin)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #090f1d;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid #10b981;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 12px; color: #fff; }
+    p.subtitle { color: #94a3b8; font-size: 1.05rem; max-width: 650px; margin: 0 auto; line-height: 1.7; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 50px;
+    }
+    .logo-card {
+      background: #0f172a;
+      border: 2px solid #1e293b;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .logo-card:hover {
+      border-color: #059669;
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(5, 150, 105, 0.2);
+    }
+    .logo-preview-box {
+      width: 100%;
+      height: 240px;
+      background: #020617;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .logo-preview-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .logo-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .logo-desc { font-size: 0.88rem; color: #94a3b8; line-height: 1.6; margin-bottom: 18px; }
+    .tag-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tag {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .btn-select {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .btn-select:hover { background: #047857; }
+    .btn-download {
+      display: inline-block;
+      margin-top: 8px;
+      color: #64748b;
+      font-size: 0.8rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-download:hover { color: #38bdf8; }
+
+    /* Live Header Simulation */
+    .simulation-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 20px;
+    }
+    .sim-header {
+      background: #1e293b;
+      padding: 16px 24px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+    .sim-logo-slot { display: flex; align-items: center; gap: 12px; }
+    .sim-logo-slot img { width: 44px; height: 44px; object-fit: contain; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <span class="badge">🎨 گەلەری لۆگۆ ئەکادیمی و پڕۆفیشناڵەکانی کورد کەپر</span>
+      <h1>لۆگۆی دڵخوازی خۆت هەڵبژێرە</h1>
+      <p class="subtitle">
+        ٨ لۆگۆی پڕۆفیشناڵ بە شێوازی ڤێکتۆری (SVG) لەسەر ستانداردە ئەکادیمییەکان، هێڵکارییە ئەندازەییەکان و بە ئیلهام وەرگرتن لە مێژوو، سروشت، ڕووبار و چیاکانی کوردستان دیزاین کراون.
+        هەر یەکێکیانت بەدڵ بوو، تەنها کلیک لەسەر دوگمەی هەڵبژاردن بکە تا ڕاستەوخۆ لەسەر وێبسایت و وێب ئەپەکە وەک لۆگۆی سەرەکی جێگیر بێت!
+      </p>
+    </div>
+
+    <div class="grid">
+      <!-- لۆگۆی ١ -->
+      <div class="logo-card">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-1-mountain-river.svg" alt="لۆگۆی شاخ و ڕووبار">
+          </div>
+          <h3 class="logo-title">١. شاخ و ڕووبار و کەپر</h3>
+          <p class="logo-desc">دیمەنێکی سروشتی ڕاستەقینە بە خۆری زێڕین، لوتکەی بەفرینی چیا، شەپۆلی شین و کەپری سەر ئاو.</p>
+          <div class="tag-row">
+            <span class="tag">سروشتی فێنک</span>
+            <span class="tag">دووکان و بێخاڵ</span>
+            <span class="tag">خۆری زێڕین</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" onclick="chooseLogo('icons/logo-1-mountain-river.svg', 'شاخ و ڕووبار')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-1-mountain-river.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٢ -->
+      <div class="logo-card">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-2-luxury-cabin.svg" alt="لۆگۆی ئەندازەیی VIP">
+          </div>
+          <h3 class="logo-title">٢. کەپری ئەندازەیی مۆدێرن (VIP)</h3>
+          <p class="logo-desc">دیزاینێکی لوکس و هاوچەرخی A-Frame بە هێڵی زێڕین و سەوزی زمڕوتی تایبەت بە براندی بەهێز.</p>
+          <div class="tag-row">
+            <span class="tag">مۆدێرن و لوکس</span>
+            <span class="tag">زێڕین و ڕەش</span>
+            <span class="tag">VIP Cabin</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" onclick="chooseLogo('icons/logo-2-luxury-cabin.svg', 'کەپری ئەندازەیی VIP')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-2-luxury-cabin.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٣ -->
+      <div class="logo-card">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-3-heritage-badge.svg" alt="قەڵغانی کەلەپوور">
+          </div>
+          <h3 class="logo-title">٣. قەڵغانی کەلەپوور و سەیرانگا</h3>
+          <p class="logo-desc">بە شێوەی قەڵغانی متمانەپێکراو، خۆری ٢١ پەڕەی کوردی، و کەپری سایەبانی سەر ڕووبار.</p>
+          <div class="tag-row">
+            <span class="tag">متمانەپێکراو</span>
+            <span class="tag">کەلەپووری کوردی</span>
+            <span class="tag">خۆری ٢١ تیشک</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" onclick="chooseLogo('icons/logo-3-heritage-badge.svg', 'قەڵغانی کەلەپوور')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-3-heritage-badge.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٤ -->
+      <div class="logo-card">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-4-minimal-wave.svg" alt="شەپۆلی ئاو و سێبەر">
+          </div>
+          <h3 class="logo-title">٤. شەپۆلی شل و ئەپڵیکەیشن</h3>
+          <p class="logo-desc">ئایکۆنێکی سادە و زیرەکانە کە بانی کەپر تێکەڵ بە شەپۆلی ئاوی فێرۆزەیی دەکات. زۆر گونجاو بۆ ئەپی مۆبایل.</p>
+          <div class="tag-row">
+            <span class="tag">تایبەت بە مۆبایل</span>
+            <span class="tag">مینیمال و خێرا</span>
+            <span class="tag">App Icon</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" onclick="chooseLogo('icons/logo-4-minimal-wave.svg', 'شەپۆلی ئەپڵیکەیشن')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-4-minimal-wave.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٥ (ئەکادیمی) -->
+      <div class="logo-card" style="border-color: #f59e0b;">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-5-academic-seal.svg" alt="مۆری فەرمی ئەکادیمی">
+          </div>
+          <h3 class="logo-title">٥. مۆری فەرمی و ئەکادیمی (Academic Seal)</h3>
+          <p class="logo-desc">دیزاینێکی زانکۆیی و دەسەڵاتداریەتی فەرمی بە بازنەی دووانی، لقە زەیتوونی زێڕین، ناوی بازنەیی و نیشانەی باوەڕپێکراو.</p>
+          <div class="tag-row">
+            <span class="tag" style="color: #fbbf24;">ئەکادیمی و زانکۆیی</span>
+            <span class="tag">مۆری فەرمی</span>
+            <span class="tag">لقە زەیتوون</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" style="background: #d97706;" onclick="chooseLogo('icons/logo-5-academic-seal.svg', 'مۆری فەرمی ئەکادیمی')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-5-academic-seal.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٦ (مۆنۆگرام) -->
+      <div class="logo-card" style="border-color: #38bdf8;">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-6-geometric-monogram.svg" alt="مۆنۆگرامی ئەندازەیی KC">
+          </div>
+          <h3 class="logo-title">٦. مۆنۆگرامی تەکنەلۆژیا (KC Monogram)</h3>
+          <p class="logo-desc">پیتەکانی KC و پیتی «ک»ی کوردی بە شێوازێکی هاوچەرخی سلیکۆن ڤالی کە لە یەک کاتدا چیا، کەپر و شەپۆلی ئاو پێکدەهێنن.</p>
+          <div class="tag-row">
+            <span class="tag" style="color: #38bdf8;">Silicon Valley Tech</span>
+            <span class="tag">مۆنۆگرام</span>
+            <span class="tag">شینی ئاسمانی</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" style="background: #0284c7;" onclick="chooseLogo('icons/logo-6-geometric-monogram.svg', 'مۆنۆگرامی تەکنەلۆژیا KC')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-6-geometric-monogram.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٧ (شەشپاڵوو) -->
+      <div class="logo-card" style="border-color: #10b981;">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-7-azure-hexagon.svg" alt="شەشپاڵووی ئەندازەیی ئاسمانی">
+          </div>
+          <h3 class="logo-title">٧. شەشپاڵووی ئەندازەیی ئاسمانی (Azure Hexagon)</h3>
+          <p class="logo-desc">هێڵکارییەکی ئەندازیاری ورد بە شێوەی پۆلیگۆن، چیای بەفرین، سەکۆی دارین و ڕووباری فیرۆزەیی لەناو چوارچێوەی شەشپاڵوودا.</p>
+          <div class="tag-row">
+            <span class="tag" style="color: #34d399;">ئەندازیاری ورد</span>
+            <span class="tag">شەشپاڵوو</span>
+            <span class="tag">ئایکۆنی ئەپ</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" style="background: #059669;" onclick="chooseLogo('icons/logo-7-azure-hexagon.svg', 'شەشپاڵووی ئەندازەیی ئاسمانی')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-7-azure-hexagon.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+
+      <!-- لۆگۆی ٨ (شاهانە) -->
+      <div class="logo-card" style="border-color: #eab308;">
+        <div>
+          <div class="logo-preview-box">
+            <img src="icons/logo-8-royal-resort.svg" alt="قەڵغانی شاهانەی گەشتیاری">
+          </div>
+          <h3 class="logo-title">٨. قەڵغانی شاهانەی گەشتیاری (Royal Sun & Shield)</h3>
+          <p class="logo-desc">لوکس و شکۆدار؛ خۆری ٢١ تیشکی ڕەسەنی کوردستان بە تیشکی زێڕین لە پشتی کەپری سەر ئاو و ئاسمانی شەوانەی شاخاوی.</p>
+          <div class="tag-row">
+            <span class="tag" style="color: #facc15;">شاهانە و باڵا</span>
+            <span class="tag">خۆری ٢١ تیشک</span>
+            <span class="tag">Resort Luxury</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn-select" style="background: #b45309;" onclick="chooseLogo('icons/logo-8-royal-resort.svg', 'قەڵغانی شاهانەی گەشتیاری')">
+            ✓ هەڵبژاردنی ئەم لۆگۆیە
+          </button>
+          <a href="icons/logo-8-royal-resort.svg" download class="btn-download">داگرتنی فایلی SVG</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- پێشبینینی ڕاستەوخۆ لەسەر نەوارەکە -->
+    <div class="simulation-box">
+      <h3 style="font-size: 1.2rem; font-weight: 800; color: #fff;">📱 چۆنیەتی دەرکەوتنی لۆگۆ لە هێدەری ماڵپەڕەکەتدا:</h3>
+      <div class="sim-header">
+        <div class="sim-logo-slot">
+          <img id="sim-logo-img" src="icons/logo-1-mountain-river.svg" alt="لۆگۆ">
+          <div>
+            <strong style="font-size: 1.1rem; color: #fff; display: block;">کورد کەپر</strong>
+            <span style="font-size: 0.75rem; color: #10b981;">پلاتفۆرمی حجزکردنی کەپر</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="index.html" style="background: #059669; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700;">
+            گەڕانەوە بۆ ماڵپەڕ 🏕️
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function chooseLogo(path, name) {
+      document.getElementById('sim-logo-img').src = path;
+      localStorage.setItem('kurd_cabin_custom_logo', path);
+      alert(`🎉 لۆگۆی «${name}» بە سەرکەوتوویی هەڵبژێردرا وەک لۆگۆی سەرەکی ماڵپەڕ!`);
+    }
+
+    // بارکردنی لۆگۆی ئێستا
+    const saved = localStorage.getItem('kurd_cabin_custom_logo');
+    if (saved) {
+      document.getElementById('sim-logo-img').src = saved;
+    }
+  </script>
+</body>
+</html>

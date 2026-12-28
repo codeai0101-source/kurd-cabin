@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="royalNavyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a1324" />
+      <stop offset="60%" stop-color="#0f1f38" />
+      <stop offset="100%" stop-color="#052e24" />
+    </linearGradient>
+    <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7" />
+      <stop offset="40%" stop-color="#f59e0b" />
+      <stop offset="75%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <linearGradient id="royalSunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="royalShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- قەڵغانی شاهانەی گەشتیاری (Royal Shield Crest) -->
+  <path d="M 250 25 Q 435 25 435 175 Q 435 345 250 475 Q 65 345 65 175 Q 65 25 250 25 Z" fill="url(#royalNavyGrad)" filter="url(#royalShadow)" />
+  <path d="M 250 38 Q 420 38 420 180 Q 420 335 250 458 Q 80 335 80 180 Q 80 38 250 38 Z" fill="none" stroke="url(#royalGoldGrad)" stroke-width="4.5" />
+  <path d="M 250 50 Q 405 50 405 185 Q 405 325 250 442 Q 95 325 95 185 Q 95 50 250 50 Z" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.6" stroke-dasharray="6 4" />
+
+  <!-- خۆری ٢١ تیشکی پیرۆزی کوردستان (Kurdistan 21-Ray Sun Crest) -->
+  <g transform="translate(250, 160)">
+    <circle cx="0" cy="0" r="38" fill="url(#royalSunGrad)" />
+    <!-- تیشکە وردە ئەندازیارییەکان -->
+    <path d="M 0 -58 L 4 -44 L -4 -44 Z" fill="url(#royalGoldGrad)" />
+    <path d="M 17 -55 L 18 -42 L 11 -44 Z" fill="url(#royalGoldGrad)" />
+    <path d="M 33 -47 L 31 -35 L 25 -39 Z" fill="url(#royalGoldGrad)" />
+    <path d="M 46 -34 L 41 -23 L 36 -28 Z" fill="url(#royalGoldGrad)" />
+    <path d="M 54 -17 L 46 -10 L 43 -17 Z" fill="url(#royalGoldGrad)" />
+    <path d="M 57 0 L 46 4 L 46 -4 Z" fill="url(#royalGoldGrad)" />
+    <path d="M -17 -55 L -11 -44 L -18 -42 Z" fill="url(#royalGoldGrad)" />
+    <path d="M -33 -47 L -25 -39 L -31 -35 Z" fill="url(#royalGoldGrad)" />
+    <path d="M -46 -34 L -36 -28 L -41 -23 Z" fill="url(#royalGoldGrad)" />
+    <path d="M -54 -17 L -43 -17 L -46 -10 Z" fill="url(#royalGoldGrad)" />
+    <path d="M -57 0 L -46 -4 L -46 4 Z" fill="url(#royalGoldGrad)" />
+  </g>
+
+  <!-- چیاکانی کوردستان بە لێواری زێڕین -->
+  <polygon points="110,285 200,165 290,285" fill="#047857" opacity="0.95" />
+  <polygon points="200,165 185,195 198,190 202,202 210,190 220,195" fill="#ffffff" />
+
+  <polygon points="210,285 295,145 380,285" fill="#065f46" />
+  <polygon points="295,145 280,180 292,175 298,187 305,175 315,180" fill="#ffffff" />
+
+  <!-- کەپری دارینی لوکس لە نێوەند (The Royal Cabin) -->
+  <g transform="translate(250, 245)">
+    <!-- پایەی دارین لەسەر کەنار ئاو -->
+    <rect x="-55" y="32" width="7" height="30" rx="3" fill="url(#royalGoldGrad)" />
+    <rect x="48" y="32" width="7" height="30" rx="3" fill="url(#royalGoldGrad)" />
+    <rect x="-3" y="32" width="7" height="30" rx="3" fill="url(#royalGoldGrad)" />
+
+    <!-- مێز و سەکۆی فراوانی خێزانی -->
+    <rect x="-72" y="26" width="144" height="9" rx="4" fill="url(#royalGoldGrad)" />
+
+    <!-- سێگۆشەی کەپری دارینی مۆدێرن -->
+    <polygon points="0,-46 -50,26 50,26" fill="#071221" stroke="url(#royalGoldGrad)" stroke-width="4.5" stroke-linejoin="round" />
+    
+    <!-- پەنجەرەی گەورەی ڕووباری بە ڕەنگی فێرۆزەیی و زێڕین -->
+    <polygon points="0,-32 -32,20 32,20" fill="#0284c7" opacity="0.85" />
+    <line x1="0" y1="-32" x2="0" y2="20" stroke="url(#royalGoldGrad)" stroke-width="1.8" />
+    <line x1="-18" y1="2" x2="18" y2="2" stroke="url(#royalGoldGrad)" stroke-width="1.8" />
+  </g>
+
+  <!-- شەپۆلە مۆدێرنەکانی ئاوی زوڵاڵی کوردستان لە بەردەم کەپرەکە -->
+  <path d="M 115 315 C 170 300, 220 330, 270 315 C 320 300, 350 320, 385 315" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+  <path d="M 135 338 C 185 325, 235 348, 285 338 C 325 328, 345 342, 365 338" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round" opacity="0.8" />
+
+  <!-- نووسینی فەرمی شاهانە -->
+  <text x="250" y="395" font-family="'Vazirmatn', sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">
+    کورد کەپر
+  </text>
+  <text x="250" y="420" font-family="'Vazirmatn', sans-serif" font-size="12" font-weight="700" fill="url(#royalGoldGrad)" text-anchor="middle" letter-spacing="4">
+    KURD CABIN • LUXURY RESORTS
+  </text>
+</svg>

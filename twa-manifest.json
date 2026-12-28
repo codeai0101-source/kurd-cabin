@@ -1,0 +1,41 @@
+{
+  "packageId": "com.kurdcabin.app",
+  "host": "kurdcabin.infinityfreeapp.com",
+  "name": "کورد کەپر | Kurd Cabin",
+  "launcherName": "کورد کەپر",
+  "display": "standalone",
+  "themeColor": "#0b1623",
+  "navigationColor": "#0b1623",
+  "navigationColorDark": "#0b1623",
+  "backgroundColor": "#0b1623",
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://kurdcabin.infinityfreeapp.com/icons/icon-512.png",
+  "maskableIconUrl": "https://kurdcabin.infinityfreeapp.com/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "kurdcabin"
+  },
+  "appVersionName": "2.0.0",
+  "appVersionCode": 2,
+  "orientation": "portrait",
+  "shortcuts": [
+    {
+      "name": "نەخشە",
+      "shortName": "نەخشە",
+      "url": "https://kurdcabin.infinityfreeapp.com/?tab=map",
+      "chosenIconUrl": "https://kurdcabin.infinityfreeapp.com/icons/icon-192.png"
+    },
+    {
+      "name": "حجزەکانم",
+      "shortName": "حجزەکانم",
+      "url": "https://kurdcabin.infinityfreeapp.com/?tab=bookings",
+      "chosenIconUrl": "https://kurdcabin.infinityfreeapp.com/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "enableNotifications": true,
+  "isChromeOSOnly": false,
+  "minSdkVersion": 21
+}

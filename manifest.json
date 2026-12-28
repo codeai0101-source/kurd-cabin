@@ -1,0 +1,69 @@
+{
+  "id": "/",
+  "name": "کورد کەپر | Kurd Cabin",
+  "short_name": "کورد کەپر",
+  "description": "پلاتفۆرمی حجزکردنی کەپر و سەیرانگاکانی کوردستان",
+  "lang": "ku",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0b1623",
+  "theme_color": "#0b1623",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/logo-1-mountain-river.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "نەخشە / الخريطة",
+      "short_name": "نەخشە",
+      "description": "دۆزینەوەی کەپرەکان لەسەر نەخشە",
+      "url": "/?tab=map",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "حجزەکانم / حجوزاتي",
+      "short_name": "حجزەکانم",
+      "description": "سەیرکردنی حجزە تۆمارکراوەکانت",
+      "url": "/?tab=bookings",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "شوێنە نایابەکان / أماكن مميزة",
+      "short_name": "نایابەکان",
+      "description": "گەڕان لە شوێنە شاراوە و نایابەکان",
+      "url": "/?tab=gems",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

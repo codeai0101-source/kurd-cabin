@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="60%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="mntGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="riverGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="woodGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+    <filter id="shadow1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- چوارچێوەی خڕی مۆدێرن -->
+  <circle cx="250" cy="250" r="230" fill="url(#skyGrad1)" filter="url(#shadow1)" />
+  <circle cx="250" cy="250" r="222" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.4" />
+
+  <!-- خۆری زێڕینی کوردستان -->
+  <circle cx="250" cy="140" r="50" fill="#f59e0b" opacity="0.95" />
+  <circle cx="250" cy="140" r="62" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="8 6" opacity="0.8" />
+
+  <!-- زنجیرە چیاکانی کوردستان -->
+  <path d="M 50 320 L 170 180 L 260 280 L 350 160 L 450 320 Z" fill="#047857" opacity="0.85" />
+  <path d="M 120 320 L 230 190 L 310 270 L 400 170 L 460 320 Z" fill="url(#mntGrad1)" />
+
+  <!-- بەفری سەر لوتکەی چیا -->
+  <polygon points="170,180 145,215 160,210 170,225 180,210 195,215" fill="#ffffff" />
+  <polygon points="350,160 325,195 340,190 350,205 360,190 375,195" fill="#ffffff" />
+
+  <!-- شەپۆل و لێشاوی ڕووباری دووکان و بێخاڵ -->
+  <path d="M 40 370 Q 150 310 250 360 T 460 370 L 460 480 L 40 480 Z" fill="url(#riverGrad1)" />
+  <path d="M 60 410 Q 170 360 270 400 T 450 410" fill="none" stroke="#e0f2fe" stroke-width="5" opacity="0.7" stroke-linecap="round" />
+  <path d="M 100 445 Q 200 405 310 440 T 430 440" fill="none" stroke="#bae6fd" stroke-width="4" opacity="0.6" stroke-linecap="round" />
+
+  <!-- کەپری دارینی کوردی (A-Frame Cabin) لە کەنار ئاو -->
+  <g transform="translate(180, 240)">
+    <!-- پێڵەی دارین لەناو ئاو -->
+    <rect x="25" y="110" width="8" height="35" rx="3" fill="#78350f" />
+    <rect x="105" y="110" width="8" height="35" rx="3" fill="#78350f" />
+    <rect x="65" y="115" width="8" height="30" rx="3" fill="#78350f" />
+    <rect x="15" y="105" width="110" height="10" rx="4" fill="#92400e" />
+
+    <!-- باڵەخانە و بانی کەپرەکە -->
+    <polygon points="70,10 10,105 130,105" fill="url(#woodGrad1)" stroke="#451a03" stroke-width="3" />
+    <!-- ڕووبەری دارین -->
+    <polygon points="70,24 24,98 116,98" fill="#fef3c7" opacity="0.9" />
+
+    <!-- دەرگای شووشەیی و پەنجەرە -->
+    <rect x="52" y="55" width="36" height="43" rx="4" fill="#0284c7" stroke="#92400e" stroke-width="3" opacity="0.85" />
+    <line x1="70" y1="55" x2="70" y2="98" stroke="#ffffff" stroke-width="2" />
+    <line x1="52" y1="74" x2="88" y2="74" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <!-- سێبەری درەختەکان لە کەنار کەپرەکە -->
+  <path d="M 140 330 C 130 300 160 270 170 300 C 180 280 200 290 195 320 C 190 335 150 345 140 330 Z" fill="#065f46" />
+  <rect x="162" y="325" width="6" height="15" fill="#78350f" />
+
+  <!-- نوسینی فەرمی کورد کەپر -->
+  <text x="250" y="465" font-family="'Vazirmatn', sans-serif" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="2">
+    کورد کەپر • KURD CABIN
+  </text>
+</svg>

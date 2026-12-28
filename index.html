@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>کورد کەپر (Kurd Cabin) | پلاتفۆرمی حجزکردنی کەپر و سەیرانگاکانی کوردستان</title>
+  <meta name="description" content="کەپر و شوێنی پشوودانی کەنار ڕووبارەکانی دووکان، کونە ماسی، بێخاڵ، گەلی عەلی بەگ، بیارە و هەورامان بە ئاسانی و بە گەرەنتی حجز بکە.">
+  <meta name="theme-color" content="#0b1623">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="کورد کەپر">
+  <link rel="canonical" href="https://kurdcabin.infinityfreeapp.com/">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  
+  <!-- Open Graph بۆ Facebook / WhatsApp -->
+  <meta property="og:title" content="کورد کەپر | حجزکردنی کەپر لە شوێنە گەشتیارییەکانی کوردستان">
+  <meta property="og:description" content="باشترین و فێنکترین کەپرەکانی دووکان، بێخاڵ، کونەماسی و ناوچەکانی تری کوردستان بە یەک کلیک حجز بکە.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kurdcabin.infinityfreeapp.com/">
+  <meta property="og:locale" content="ku_IQ">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="کورد کەپر | Kurd Cabin">
+  <meta name="twitter:description" content="پلاتفۆرمی حجزکردنی کەپر و سەیرانگاکانی کوردستان بە گەرەنتی و ئاسانی.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Structured Data (JSON-LD WebApplication) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "کورد کەپر | Kurd Cabin",
+      "url": "https://kurdcabin.infinityfreeapp.com/",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "All",
+      "inLanguage": ["ku", "ar"],
+      "description": "پلاتفۆرمی حجزکردنی کەپر و سەیرانگاکانی کوردستان لە دووکان، کونە ماسی، بێخاڵ، گەلی عەلی بەگ، بیارە و هەورامان."
+    }
+  </script>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- فۆنتی فەرمی کوردی سۆرانی Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tripal-theme.css">
+</head>
+<body>
+
+  <!-- شریتی پێشکەوتنی گەڕان لە سەرەوە بە شینی ئاسمانی (SCROLL PROGRESS BAR) -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+  <!-- شریتی ئاگاداری نەبوونی ئینتەرنێت (OFFLINE BANNER) -->
+  <div class="pwa-offline-banner hidden" id="pwa-offline-banner" role="status" aria-live="polite">
+    <span>📡</span>
+    <span data-i18n="pwaOfflineMsg">پەیوەندی ئینتەرنێت پچڕاوە — هەندێک داتا لە بیرگەی ئامێرەکەت نیشان دەدرێن</span>
+  </div>
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header">
+    <div class="container header-container">
+      
+      <!-- لۆگۆ و ناوی پلاتفۆرم -->
+      <div class="logo-area" onclick="switchTab('tourist')">
+        <div class="logo-icon" id="main-brand-logo-wrap" style="background: transparent; padding: 0;">
+          <img id="main-brand-logo-img" src="icons/logo-1-mountain-river.svg" alt="کورد کەپر" style="width: 44px; height: 44px; object-fit: contain; border-radius: 8px;">
+        </div>
+        <div class="logo-text">
+          <div class="brand-title">
+            <span class="brand-name" data-i18n="brandTitle">کورد کەپر</span>
+            <span class="brand-badge" data-i18n="brandBadge">کوردستان</span>
+            <span class="demo-tag-badge" data-i18n="demoBadge">تاقیکاری</span>
+          </div>
+          <span class="brand-slogan" data-i18n="brandSlogan">پلاتفۆرمی حجزکردنی کەپر و شوێنە گەشتیارییەکان</span>
+        </div>
+      </div>
+
+      <!-- دوگمەکانی گۆڕینی بەشە سەرەکییەکان (Desktop Nav) -->
+      <nav class="main-nav desktop-nav">
+        <button class="nav-tab active" id="tab-tourist-btn" onclick="switchTab('tourist')">
+          <span class="tab-icon">🌿</span>
+          <span class="tab-label" data-i18n="tabTourist">گەڕان و شوێنە گەشتیارییەکان</span>
+        </button>
+
+        <button class="nav-tab" id="tab-owner-btn" onclick="switchTab('owner')" style="display: none;">
+          <span class="tab-icon">🏠</span>
+          <span class="tab-label" data-i18n="tabOwner">پۆرتالی کەپرەکانم</span>
+          <span class="pulse-dot"></span>
+        </button>
+      </nav>
+
+      <!-- هێمای سەرەکی و دوگمەی لای چەپ -->
+      <div class="header-left-tools">
+        <!-- زەنگی ئاگادارکردنەوە و ئۆفەرەکان -->
+        <button class="btn-action btn-alerts-bell" onclick="openAlertsModal()" data-i18n-title="alertsBtnTitle" title="ئاگادارکردنەوەکان">
+          <span class="action-icon">🔔</span>
+          <span class="alerts-dot-badge" id="alerts-dot-badge"></span>
+        </button>
+
+        <!-- دوگمەی گۆڕینی زمان -->
+        <button class="btn-action btn-lang-switch" onclick="openLanguageModal()" title="گۆڕینی زمان / تغيير اللغة / Change Language">
+          <span class="action-icon">🌐</span>
+          <span class="action-text" id="desktop-lang-text">کوردی</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== DEMO MODE WARNING BANNER ==================== -->
+   <!--
+  <div class="demo-top-banner" id="demo-top-banner">
+    <div class="container demo-banner-flex">
+      <div class="demo-banner-content">
+        <span class="demo-banner-icon">⚠️</span>
+        <span class="demo-banner-text" data-i18n="demoBanner">
+          وەشانی ئەزموونی و تاقیکاری: ئەم ماڵپەڕە لە قۆناغی تاقیکردنەوەدایە، ژمارەکانی مۆبایل و پارەدانی FIB / FastPay تەنها نموونەیین و تکایە هیچ پارەیەک مەنێرە.
+        </span>
+      </div>
+      <button class="demo-banner-close" onclick="dismissDemoBanner()" aria-label="داخستن">×</button>
+    </div>
+  </div>
+-->
+  <!-- ==================== SIDE DRAWER & BACKDROP ==================== -->
+  <div class="drawer-backdrop hidden" id="drawer-backdrop" onclick="closeSideDrawer()"></div>
+  
+  <aside class="side-drawer" id="side-drawer" aria-label="مینیوی کەپر">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <img src="icons/logo-1-mountain-river.svg" alt="کورد کەپر" class="drawer-logo-img">
+        <div>
+          <h3 class="drawer-title" data-i18n="brandTitle">کورد کەپر</h3>
+          <span class="drawer-version" data-i18n="demoBadge">وەشانی تاقیکاری</span>
+        </div>
+      </div>
+      <button class="drawer-close-btn" onclick="closeSideDrawer()" aria-label="داخستن">×</button>
+    </div>
+
+    <!-- کارتی هەژماری گەشتیار لەناو مینیو (TOURIST AUTH / PROFILE CARD) -->
+    <div class="drawer-tourist-card" id="drawer-tourist-auth-card">
+      <!-- بە شێوازی داینامیکی لەلایەن updateTouristAuthUI() پڕدەکرێتەوە -->
+    </div>
+
+    <!-- هەڵبژاردنی زمان (Language Switcher) -->
+    <div class="drawer-lang-section">
+      <span class="drawer-section-label" data-i18n="menuLanguage">زمان / اللغة</span>
+      <div class="lang-buttons-grid">
+        <button type="button" class="btn-lang-choice active" id="lang-btn-ku" onclick="switchLanguage('ku')">
+          <span class="lang-flag">☀️</span>
+          <span>کوردی</span>
+        </button>
+        <button type="button" class="btn-lang-choice" id="lang-btn-ar" onclick="switchLanguage('ar')">
+          <span class="lang-flag">🌴</span>
+          <span>العربية</span>
+        </button>
+        <button type="button" class="btn-lang-choice" id="lang-btn-en" onclick="switchLanguage('en')">
+          <span class="lang-flag">🌍</span>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- مینیوی بەستەرە سەرەکییەکان -->
+    <div class="drawer-nav-list">
+      <button type="button" class="drawer-nav-item active" onclick="switchTab('tourist'); closeSideDrawer();">
+        <span class="drawer-item-icon">🌿</span>
+        <span class="drawer-item-text" data-i18n="tabTourist">گەڕان و شوێنە گەشتیارییەکان</span>
+      </button>
+
+      <button type="button" class="drawer-nav-item" onclick="openFavoritesModal(); closeSideDrawer();">
+        <span class="drawer-item-icon">❤️</span>
+        <span class="drawer-item-text"><span data-i18n="favBtn">دڵخوازەکان</span></span>
+        <span class="drawer-badge" id="fav-count-drawer">0</span>
+      </button>
+
+      <button type="button" class="drawer-nav-item" onclick="openMyBookingsModal(); closeSideDrawer();">
+        <span class="drawer-item-icon">📅</span>
+        <span class="drawer-item-text"><span data-i18n="bookingsBtn">حجزەکانم</span></span>
+        <span class="drawer-badge" id="bookings-count-drawer">0</span>
+      </button>
+
+      <button type="button" class="drawer-nav-item" onclick="triggerPwaInstall(); closeSideDrawer();">
+        <span class="drawer-item-icon">📲</span>
+        <span class="drawer-item-text" data-i18n="profileMenuInstallApp">دابەزاندنی ئەپەکە</span>
+      </button>
+
+      <button type="button" class="drawer-nav-item" onclick="openAboutModal(); closeSideDrawer();">
+        <span class="drawer-item-icon">ℹ️</span>
+        <span class="drawer-item-text" data-i18n="menuAbout">دەربارەی کورد کەپر</span>
+      </button>
+
+      <button type="button" class="drawer-nav-item" onclick="openFeedbackModal(); closeSideDrawer();">
+        <span class="drawer-item-icon">⭐</span>
+        <span class="drawer-item-text" data-i18n="menuFeedback">فیدباک و پێشنیارەکان</span>
+      </button>
+
+      <a href="https://wa.me/9647708425532?text=%D8%B3%D9%84%D8%A7%D9%88%20%D9%BE%D9%8A%D9%88%DB%8C%D8%B3%D8%AA%D9%85%20%D8%A8%DB%8C%D8%A7%D8%B1%D9%85%DB%8C%DB%8C%D9%87" target="_blank" rel="noopener noreferrer" class="drawer-nav-item whatsapp-item" onclick="closeSideDrawer();">
+        <span class="drawer-item-icon">💬</span>
+        <span class="drawer-item-text" data-i18n="menuContact">پشتیوانی لە واتسئەپ</span>
+      </a>
+    </div>
+
+    <!-- کارتی هاوبەشی خاوەن کەپرەکان (Become a Host / Partner Card) -->
+    <div class="drawer-partner-box">
+      <div class="partner-box-header">
+        <span class="partner-icon">🤝</span>
+        <div class="partner-header-text">
+          <strong data-i18n="partnerPrompt">کەپرت هەیە لە کوردستان؟ دەبیتە هاوبەشمان؟</strong>
+          <p data-i18n="partnerSub">کەپرەکەت بە خۆڕایی تۆمار بکە و گەشتیار بە پارەی پێشەکی و گەرەنتییەوە وەربگرە 🌿</p>
+        </div>
+      </div>
+      <div class="partner-box-actions">
+        <a href="https://wa.me/9647708425532?text=%D8%B3%D9%84%D8%A7%D9%88%D8%8C%20%D8%AE%D8%A7%D9%88%DB%8C%D9%86%DB%8C%20%DA%A9%DB%8E%D9%BE%D8%B1%D9%85%20%D9%88%20%D8%AF%DB%8E%D9%85%D9%87%D9%88%DB%8E%D8%AA%20%D9%84%DB%8C%D8%B1%DB%8C%D9%86%DA%AF%D9%87%20%DA%A9%DB%8E%D9%BE%D8%B1%D9%87%DA%A9%D9%87%D9%85%20%D8%AF%D8%A7%D8%A8%D9%86%DB%8E%D9%85" target="_blank" rel="noopener noreferrer" class="btn-partner-wa" style="width: 100%; justify-content: center; padding: 10px 14px; font-size: 0.82rem;" onclick="closeSideDrawer();">
+          <span data-i18n="partnerContactBtn">پەیوەندی لە واتسئەپ بۆ تۆمارکردن 💬</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ئاگاداری تاقیکاری لەناو مینیو -->
+    <div class="drawer-footer-demo">
+      <div class="drawer-demo-box">
+        <span class="demo-box-icon">⚠️</span>
+        <p class="demo-box-desc" data-i18n="demoBookingNotice">
+          ئەم پلاتفۆرمە لە قۆناغی تاقیکردنەوەدایە (Demo Mode). ژمارەکانی مۆبایل و ژمارەی ئەژماری FIB تەنها نموونەیین، هیچ پارەیەکی ڕاستەقینە مەنێرە.
+        </p>
+      </div>
+      <div class="drawer-copy-text">
+        © 2026 Kurd Cabin - كورد كابن
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+  <main class="main-content">
+
+    <!-- ==================== TAB 1: گەشتیار (TOURIST EXPLORER) ==================== -->
+    <section id="tourist-view" class="view-section active">
+      
+      <!-- HERO BANNER -->
+      <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          
+          <div class="hero-pill-badge">
+            <span class="sparkle">✨</span>
+            <span data-i18n="heroBadge">یەکەمین پلاتفۆرمی حجزکردنی شوێنە گەشتیارییەکان لە کوردستان</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">پێش ئەوەی بەڕێبکەویت کەپرەکەت حجز بکە!</h1>
+          
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            کەپر و شوێنی پشوودانی کەنار ڕووبارەکانی دووکان، کونە ماسی، بێخاڵ، گەلی عەلی بەگ، بیارە و هەورامان بە ئاسانی و بە گەرەنتی حجز بکە.
+          </p>
+
+          <!-- سندوقی فلتەر و گەڕان (SEARCH CONSOLE) -->
+          <div class="search-console-card">
+            <div class="search-fields-grid">
+              
+              <!-- ناوچەی گەشتیاری -->
+              <div class="search-group">
+                <label class="group-label">
+                  <span class="label-icon">📍</span>
+                  <span data-i18n="filterRegionLabel">ناوچەی گەشتیاری</span>
+                </label>
+                <div class="select-wrapper">
+                  <select id="filter-region" class="search-input" onchange="applyFilters()">
+                    <!-- پڕدەکرێتەوە بە REGIONS -->
+                  </select>
+                </div>
+              </div>
+
+              <!-- ژمارەی کەسەکان -->
+              <div class="search-group">
+                <label class="group-label">
+                  <span class="label-icon">👥</span>
+                  <span data-i18n="filterCapacityLabel">ژمارەی کەسەکان</span>
+                </label>
+                <div class="select-wrapper">
+                  <select id="filter-capacity" class="search-input" onchange="applyFilters()">
+                    <option value="0" data-i18n="allCapacities">گشت قەبارەکان</option>
+                    <option value="1">1+ کەس</option>
+                    <option value="6">تا 6 کەس (خێزانی بچووک)</option>
+                    <option value="10">تا 10 کەس</option>
+                    <option value="12">تا 12 کەس</option>
+                    <option value="15">15+ کەس (کۆمەڵەی گەورە)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- بەرزترین نرخ (دینار) -->
+              <div class="search-group price-slider-group">
+                <div class="price-header">
+                  <label class="group-label">
+                    <span class="label-icon">💵</span>
+                    <span data-i18n="filterPriceLabel">بەرزترین نرخ (دینار)</span>
+                  </label>
+                  <span class="current-price-badge" id="price-slider-display">100,000 د.ع</span>
+                </div>
+                <input type="range" id="filter-price" class="price-slider" min="20000" max="100000" step="5000" value="100000" oninput="updatePriceSlider(this.value)">
+                <div class="slider-markers">
+                  <span>20,000 د.ع</span>
+                  <span>100,000 د.ع</span>
+                </div>
+              </div>
+
+              <!-- گەڕان بەپێی ناو یان وشە -->
+              <div class="search-group">
+                <label class="group-label">
+                  <span class="label-icon">🔍</span>
+                  <span data-i18n="filterKeywordLabel">ناوی کەپر یان شوێن</span>
+                </label>
+                <input type="text" id="filter-keyword" class="search-input" placeholder="نموونە: تاڤگە، مەنقەڵ، دووکان..." data-i18n-placeholder="filterKeywordPlaceholder" oninput="applyFilters()">
+              </div>
+
+            </div>
+
+            <!-- فلتەری ئاسانکارییەکان (AMENITY PILLS) بە شێوازی کورت و ڕێکخراو -->
+            <div class="amenities-filter-row" id="amenities-filter-row">
+              <div class="amenity-filter-header" onclick="toggleAmenitiesCollapse()">
+                <span class="amenity-filter-title">
+                  <span class="filter-icon">🏷️</span>
+                  <span data-i18n="amenitiesTitle">ئاسانکارییەکان (سایەبان، مەنقەڵ، کارەبا...):</span>
+                  <span class="amenity-count-badge" id="active-amenities-badge" style="display:none;">0</span>
+                </span>
+                <button type="button" class="btn-toggle-amenity-view" id="btn-toggle-amenity-view">
+                  <span id="amenity-toggle-text" data-i18n="btnCollapse">کورتکردنەوە</span>
+                  <span id="amenity-toggle-arrow">▾</span>
+                </button>
+              </div>
+              <div class="amenity-chips-container" id="amenity-chips-list">
+                <!-- پڕدەکرێتەوە بە تاگەکان لە ڕێگەی جاڤاسکریپتەوە -->
+              </div>
+            </div>
+
+            <!-- بەشی پاککردنەوە و ڕیسێت -->
+            <div class="search-actions-row">
+              <button class="btn-reset-filters" id="btn-reset-filters" onclick="resetFilters()">
+                <span data-i18n="btnResetFilters">پاكکردنەوەی هەموو فلتەرەکان 🔄</span>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- بەشی شوێنە خێراکان (HORIZONTAL LOCATION PILLS) -->
+      <div class="quick-regions-wrapper">
+        <div class="container">
+          <div class="quick-regions-pills" id="quick-regions-bar">
+            <!-- پڕدەکرێتەوە لە data.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TRIPAL-INSPIRED DISCOVERY HUB ==================== -->
+      <div class="container discovery-hub">
+        <!-- ١. ستۆری و ڕیلزی ناوچە و فێستیڤاڵەکان -->
+        <div class="stories-strip-wrap" id="stories-strip-container">
+          <!-- پڕدەکرێتەوە بە جاڤاسکریپت -->
+        </div>
+
+        <!-- ٢. کارۆسێڵی شوێنە دیارەکان (FEATURED VIP CAROUSEL) -->
+        <div class="featured-carousel-section" id="featured-carousel-section">
+          <div class="featured-carousel-outer">
+            <button type="button" class="carousel-arrow-btn prev" onclick="scrollFeaturedCarousel(-1)" aria-label="پێشوو">‹</button>
+            <div class="featured-carousel-track" id="featured-carousel-track">
+              <!-- پڕدەکرێتەوە بە جاڤاسکریپت -->
+            </div>
+            <button type="button" class="carousel-arrow-btn next" onclick="scrollFeaturedCarousel(1)" aria-label="دواتر">›</button>
+          </div>
+          <div class="featured-dots" id="featured-carousel-dots"></div>
+        </div>
+
+        <!-- ٣. کارتی پلانکردنی گەشت (PLAN YOUR TRIP CARD) -->
+        <div class="trip-planner-banner" onclick="openTripPlannerModal()">
+          <div class="trip-planner-icon-box">🧭</div>
+          <div class="trip-planner-text">
+            <h3 data-i18n="plannerBannerTitle">گەشتەکەت پلان بکە</h3>
+            <p data-i18n="plannerBannerDesc">ناوچە و ژمارەی کەسەکان هەڵبژێرە و ئێمە باشترین کەپر و بەرنامەت بۆ ڕێکدەخەین</p>
+            <span class="trip-planner-cta" data-i18n="plannerBannerCta">با گەشتێکت بۆ ڕێکبخەین! ←</span>
+          </div>
+        </div>
+
+        <!-- ٤. بەشی پۆلێنەکان: بە دوای چیدا دەگەڕێیت؟ (CATEGORY ICON GRID) -->
+        <div class="category-grid-section">
+          <h2 class="section-heading-dark" data-i18n="catGridHeading">بە دوای چیدا دەگەڕێیت؟</h2>
+          <div class="category-grid-8" id="category-grid-8">
+            <button type="button" class="cat-grid-item active" data-cat="all" onclick="filterByVisualCategory('all', this)">
+              <span class="cat-icon-box bg-cat-all">✨</span>
+              <span class="cat-label" data-i18n="catAll">هەموو شوێنەکان</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="river" onclick="filterByVisualCategory('river', this)">
+              <span class="cat-icon-box bg-cat-river">🌊</span>
+              <span class="cat-label" data-i18n="catRiver">کەپری سەر ئاو</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="garden" onclick="filterByVisualCategory('garden', this)">
+              <span class="cat-icon-box bg-cat-garden">🏡</span>
+              <span class="cat-label" data-i18n="catGarden">باغ و کوخی دارین</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="resort" onclick="filterByVisualCategory('resort', this)">
+              <span class="cat-icon-box bg-cat-resort">⛱️</span>
+              <span class="cat-label" data-i18n="catResort">کۆمەڵگە گەشتیارییەکان</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="activity" onclick="filterByVisualCategory('activity', this)">
+              <span class="cat-icon-box bg-cat-activity">🥾</span>
+              <span class="cat-label" data-i18n="catActivity">چالاکی و مەلەوانی</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="nature" onclick="filterByVisualCategory('nature', this)">
+              <span class="cat-icon-box bg-cat-nature">💎</span>
+              <span class="cat-label" data-i18n="catGem">شوێنە نایابەکان</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="family" onclick="filterByVisualCategory('family', this)">
+              <span class="cat-icon-box bg-cat-family">👨‍👩‍👧‍👦</span>
+              <span class="cat-label" data-i18n="catFamily">خێزانی و منداڵان</span>
+            </button>
+            <button type="button" class="cat-grid-item" data-cat="vip" onclick="filterByVisualCategory('vip', this)">
+              <span class="cat-icon-box bg-cat-vip">👑</span>
+              <span class="cat-label" data-i18n="catVip">شوێنە VIP ـەکان</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بەشی لیستکردنی کەپرەکان (CABINS GRID) -->
+      <div class="container listings-section">
+        <div class="listings-header">
+          <div class="listings-title-wrap">
+            <h2 class="listings-headline" data-i18n="listingsHeadline">کەپرە بەردەستەکانی کوردستان</h2>
+            <span class="listings-count" id="active-cabins-counter">نیشاندانی 8 کەپری چالاک لە کوردستان</span>
+          </div>
+
+          <div class="listings-sort-wrap">
+            <label for="sort-select" data-i18n="sortLabel">ڕیزکردن بەپێی:</label>
+            <select id="sort-select" class="sort-select" onchange="applyFilters()">
+              <option value="recommended" data-i18n="sortRecommended">پێشنیارکراو (VIP لە پێشەوە)</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">نرخ: لە کەمترینەوە بۆ بەرزترین</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">نرخ: لە بەرزترینەوە بۆ کەمترین</option>
+              <option value="rating-desc" data-i18n="sortRatingDesc">بەرزترین پلەی هەڵسەنگاندن</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- گرید بۆ کارتی کەپرەکان -->
+        <div class="cabins-grid" id="cabins-container">
+          <!-- کارتی کەپرەکان لێرە بە شێوازی داینامیکی دروست دەکرێن -->
+        </div>
+
+        <!-- دۆخی بەتاڵ ئەگەر کەپر نەدۆزرایەوە -->
+        <div class="empty-state hidden" id="empty-cabins-state">
+          <div class="empty-icon">🏞️</div>
+          <h3 data-i18n="emptyTitle">هیچ کەپرێک بەپێی فلتەرەکان نەدۆزرایەوە!</h3>
+          <p data-i18n="emptyDesc">تکایە نرخ بەرز بکەرەوە یان فلتەری ناوچە و ئاسانکارییەکان بگۆڕە.</p>
+          <button class="btn-primary" onclick="resetFilters()" data-i18n="emptyResetBtn">گەڕاندنەوەی گشت کەپرەکان</button>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ==================== TAB 2: تایبەت بە خاوەن کەپر (OWNER PORTAL) ==================== -->
+    <section id="owner-view" class="view-section">
+      <div class="container owner-container">
+        
+        <!-- بێنەری سەرەکی خاوەن کەپر -->
+        <div class="owner-hero-banner">
+          <div class="owner-badge">
+            <span>🛡️</span>
+            <span>خاوەن کەپری باوەڕپێکراو لە کوردستان</span>
+          </div>
+          
+          <div class="owner-header-flex">
+            <div>
+              <h1 class="owner-hero-title">پۆرتالی تایبەت بە خاوەن کەپرەکان</h1>
+              <p class="owner-hero-subtitle">
+                بەخێربێیتەوە <strong id="owner-display-name">کاک کاوە دووکانی</strong>! لەم بەشەوە دەتوانیت حجزەکان پەسەند بکەیت، کەپری نوێ تۆمار بکەیت و داهاتەکانت وەربگریت.
+              </p>
+            </div>
+            
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="btn-secondary" onclick="triggerPwaInstall()" style="padding:10px 14px; border-radius:12px;">
+                <span data-i18n="pwaInstallDashboardBtn">📲 دابەزاندنی ئەپەکە وەک بەرنامەی مۆبایل</span>
+              </button>
+              <button class="btn-add-cabin" onclick="openAddCabinModal()">
+                <span>+ زیادکردنی کەپری نوێ</span>
+              </button>
+              <button class="btn-owner-logout-banner" onclick="logoutOwner()" title="دەرچوون">
+                <span>🚪 دەرچوون لە ئەژمار</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- کارتی شەفافیەت و ڕێککەوتننامەی خاوەن کەپرەکان (TRANSPARENT PRICING & AGREEMENT) -->
+        <div class="owner-transparency-card" id="owner-transparency-card">
+          <div class="transparency-header">
+            <div class="transparency-title-wrap">
+              <span class="transparency-icon">🤝</span>
+              <div>
+                <h3 data-i18n="ownerTransTitle">ڕێکککەوتننامەی شەفافیەت و کرێی خزمەتگوزاری</h3>
+                <p data-i18n="ownerTransSub">ئێمە باوەڕمان بە ڕاستگۆیی تەواوە لەگەڵ خاوەن کەپرەکان — هیچ تێچوویەکی شاراوە نییە</p>
+              </div>
+            </div>
+            <button type="button" class="btn-copy-pitch" onclick="copyOwnerTransparencyPitch()">
+              <span data-i18n="ownerTransCopyBtn">📋 کۆپیکردنی پەیامی ڕێککەوتن</span>
+            </button>
+          </div>
+          <div class="transparency-terms-grid">
+            <div class="term-box">
+              <span class="term-badge" data-i18n="ownerTransZeroBadge">٠ دینار</span>
+              <strong data-i18n="ownerTransZeroTitle">بەشداری مانگانە</strong>
+              <p data-i18n="ownerTransZeroDesc">تۆمارکردنی کەپرەکانت بە تەواوی بێبەرامبەرە، ئەگەر حجزت نەبێت هیچ پارەیەک نادەیت.</p>
+            </div>
+            <div class="term-box highlight">
+              <span class="term-badge" id="owner-active-fee-badge">٥,٠٠٠ د.ع بۆ هەر حجزێک</span>
+              <strong data-i18n="ownerTransFeeTitle">کرێی پلاتفۆرم (پێشەکی دڵنیایی)</strong>
+              <p id="owner-active-fee-desc">تەنها بڕی ٥,٠٠٠ دینار وەک پێشەکی دڵنیایی لە گەشتیار وەردەگیرێت، باقی پارەکە ڕاستەوخۆ خۆت وەریدەگریت.</p>
+            </div>
+            <div class="term-box">
+              <span class="term-badge" data-i18n="ownerTransTrustBadge">١٠٠٪ ڕوون</span>
+              <strong data-i18n="ownerTransTrustTitle">گەرەنتی هاتنی گەشتیار</strong>
+              <p data-i18n="ownerTransTrustDesc">پێشەکی حجزەکە ڕێگری دەکات لە پەشیمانبوونەوەی کتوپڕ و ڕێزگرتنە لە کاتی تۆ.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- چوار کارتی ئامار و دارایی خاوەن کەپر (وەک لە وێنەی پێنجەم) -->
+        <div class="owner-stats-grid">
+          
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">کۆی داهاتی حجزەکان</span>
+              <span class="stat-icon-wrap bg-green">💵</span>
+            </div>
+            <div class="stat-value" id="owner-total-earnings">105,000 د.ع</div>
+            <div class="stat-subtext text-emerald">ڕاستەوخۆ دەگات لە ڕێگەی FIB یان نەختینە</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">کەپرە تۆمارکراوەکانت</span>
+              <span class="stat-icon-wrap bg-blue">🏡</span>
+            </div>
+            <div class="stat-value"><span id="owner-cabins-count">7</span> کەپر</div>
+            <div class="stat-subtext">لە دووکان و بێخاڵ و ناوچەکانی تر</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">ژمارەی گەشتیارانی هاتوو</span>
+              <span class="stat-icon-wrap bg-purple">👥</span>
+            </div>
+            <div class="stat-value"><span id="owner-guests-count">20</span> کەس</div>
+            <div class="stat-subtext text-gold">⭐ 4.9 پلەی ڕەزامەندی گشتی</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">ئەژمێری فەرمی FIB</span>
+              <span class="stat-icon-wrap bg-teal">💳</span>
+            </div>
+            <div class="stat-value ltr-text" id="owner-fib-display">FIB-9872-DUKAN</div>
+            <div class="stat-subtext text-emerald">✓ ئەژماری پشتڕاستکراوە بۆ وەرگرتنی پارە</div>
+          </div>
+
+        </div>
+
+        <!-- بەشی بەڕێوەبردنی کەپرەکانی خاوەن کەپر -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>کەپرە کاراکانت</h3>
+            <span class="block-tag">دەتوانیت دەستکارییان بکەیت یان بە شێوەی کاتی بیانوەستێنیت</span>
+          </div>
+          
+          <div class="owner-cabins-list" id="owner-cabins-table">
+            <!-- پڕدەکرێتەوە بە شێوازی کارت لە ڕێگەی جاڤاسکریپت -->
+          </div>
+        </div>
+
+        <!-- بەشی حجزە نوێیەکان کە هاتوونەتە لای خاوەن کەپر -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>داواکارییەکانی حجزکردن بۆ کەپرەکانت</h3>
+            <span class="block-tag">پەیوەندی بە گەشتیارەکانەوە بکە پێش سەردان</span>
+          </div>
+
+          <div class="owner-bookings-container" id="owner-bookings-list">
+            <!-- پڕدەکرێتەوە لە لیستی حجزەکان -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 3: داهاتی خوێندکار و بەڕێوەبەرایەتی پلاتفۆرم ==================== -->
+    <section id="student-view" class="view-section">
+      <div class="container student-container">
+        
+        <!-- بێنەری بازرگانی خوێندکار -->
+        <div class="student-hero-banner">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+            <div class="student-badge" style="margin-bottom: 0;">
+              <span>🔐</span>
+              <span>کۆنتڕۆڵی نهێنی بەڕێوەبەر (پارێزراو بە وشەی نهێنی)</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-primary" style="background:linear-gradient(135deg,#059669,#0284c7);" onclick="triggerPwaInstall()">
+                <span data-i18n="pwaInstallDashboardBtn">📲 دابەزاندنی ئەپەکە وەک بەرنامەی مۆبایل</span>
+              </button>
+              <button type="button" class="btn-lock-admin" onclick="lockAdmin()">
+                <span>🔒 قفڵکردنی پانێڵ و دەرچوون</span>
+              </button>
+            </div>
+          </div>
+          
+          <h1 class="student-title">داهات و بەڕێوەبەرایەتی دارایی و قازانجەکانت</h1>
+          <p class="student-subtitle">
+            ئەم بەشە بە تەواوی شاراوەیە و لەلای خەڵک و خاوەن کەپرەکان دەرناکەوێت! لێرەوە دەتوانیت کۆی قازانجەکانت لە 
+            <strong>کۆمسیۆنی حجز (5,000 د.ع)</strong> و <strong>بەشداریکردنی VIP خاوەن کەپرەکان (25,000 د.ع مانگانە)</strong> بەڕێوەببەیت.
+          </p>
+
+          <div class="business-model-pills">
+            <div class="model-pill">
+              <span class="pill-number">١</span>
+              <span><strong>کۆمسیۆنی حجز:</strong> بۆ هەر کەپرێک کە گەشتیار حجز دەکات، 5,000 د.ع پێشەکی دڵنیایی ڕاستەوخۆ دەچێتە سەر FastPay یان FIB ی تۆ.</span>
+            </div>
+            <div class="model-pill">
+              <span class="pill-number">٢</span>
+              <span><strong>بەشداریکردنی VIP:</strong> خاوەن کەپرەکان مانگانە 25,000 د.ع دەدەن تاکو کەپرەکەیان لە یەکەمین شوێن دەربکەوێت.</span>
+            </div>
+            <div class="model-pill">
+              <span class="pill-number">٣</span>
+              <span><strong>سپۆنسەری ناوخۆیی:</strong> ڕیکلامی چێشتخانە، مارکێت و بەلەموانەکانی دووکان و بێخاڵ لەسەر وێبسایتەکەت.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- کارتی ئامارەکانی داهاتی خوێندکار -->
+        <div class="student-stats-grid">
+          
+          <div class="stat-card highlight-card">
+            <div class="stat-header">
+              <span class="stat-title">کۆی قازانجی بەدەستهاتووی تۆ</span>
+              <span class="stat-icon-wrap bg-green">💰</span>
+            </div>
+            <div class="stat-value text-emerald" id="student-total-profit">135,000 د.ع</div>
+            <div class="stat-subtext">کۆمسیۆنی وەرگیراو لە حجزەکان</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">داهاتی VIP ی ئەم مانگە</span>
+              <span class="stat-icon-wrap bg-gold">⭐</span>
+            </div>
+            <div class="stat-value text-gold" id="student-vip-revenue">100,000 د.ع</div>
+            <div class="stat-subtext">لە 4 کەپری VIP تۆمارکراو</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">کۆی حجزە تۆمارکراوەکان</span>
+              <span class="stat-icon-wrap bg-blue">📑</span>
+            </div>
+            <div class="stat-value"><span id="student-processed-count">27</span> حجز</div>
+            <div class="stat-subtext">لە ناوچە جیاوازەکانی کوردستان</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <span class="stat-title">داهاتی پێشبینیکراوی مانگانە</span>
+              <span class="stat-icon-wrap bg-purple">📈</span>
+            </div>
+            <div class="stat-value text-cyan">520,000 د.ع</div>
+            <div class="stat-subtext">بە پێوانەی 3 حجز لە رۆژێکدا لە وەرزی هاوین</div>
+          </div>
+
+        </div>
+
+        <!-- بەستەری نهێنی و تایبەتی پۆرتالی خاوەن کەپرەکان (STEALTH OWNER PORTAL LINK) -->
+        <div class="owner-section-block" style="background: linear-gradient(135deg, #0f172a, #1e293b); border: 1.5px solid #0284c7; box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15); margin-bottom: 24px;">
+          <div class="block-header" style="border-bottom-color: rgba(255, 255, 255, 0.1);">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 1.6rem;">🔑</span>
+              <div>
+                <h3 style="color: #ffffff; margin-bottom: 2px;">بەستەری تایبەتی و نهێنی خاوەن کەپرەکان (Stealth Owner Link)</h3>
+                <span class="block-tag" style="background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">پۆرتالی خاوەن کەپر لە مینیوی گشتی شاراوەتەوە و تەنها بەم بەستەرە دەکرێتەوە</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding-top: 14px;">
+            <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.8; margin-bottom: 14px;">
+              بەپێی سیستەمی نوێی پاراستن، گەشتیارانی ئاسایی دوگمەی خاوەن کەپر لە مینیودا نابینن. تۆ دەتوانیت ئەم بەستەرە تایبەتە لە ڕێگەی واتسئەپەوە تەنها بۆ ئەو کەپرەوانانە بنێریت کە گرێبەستت لەگەڵیان کردووە تا کەپرەکانیان بەڕێوەببەن:
+            </p>
+            <div style="display: flex; gap: 10px; align-items: center; background: #0b1120; padding: 12px 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 14px; flex-wrap: wrap;">
+              <code id="admin-owner-link-display" style="color: #38bdf8; font-size: 0.95rem; font-weight: 700; direction: ltr; flex: 1; word-break: break-all;">
+                https://kurdcabin.infinityfreeapp.com/?portal=owner
+              </code>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-primary" onclick="copyOwnerSecretLink()" style="padding: 9px 18px; font-size: 0.88rem; background: linear-gradient(135deg, #0284c7, #0369a1); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                  <span>📋 کۆپیکردنی بەستەر</span>
+                </button>
+                <button type="button" class="btn-primary" onclick="shareOwnerLinkWhatsApp()" style="padding: 9px 18px; font-size: 0.88rem; background: linear-gradient(135deg, #10b981, #059669); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                  <span>💬 ناردن بۆ واتسئەپ</span>
+                </button>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; font-size: 0.82rem; color: #94a3b8; flex-wrap: wrap;">
+              <span>💡 شێوازی تری کردنەوە: زیادکردنی <code style="color: #f59e0b; background: rgba(245, 158, 11, 0.15); padding: 2px 6px; border-radius: 4px;">#owner</code> لە کۆتایی ناونیشان</span>
+              <span>• کورتکراوەی نهێنی کیبۆرد: <kbd style="background: #1e293b; padding: 3px 8px; border-radius: 4px; border: 1px solid #475569; color: #f1f5f9; font-weight: 700;">Ctrl + Shift + O</kbd></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ڕێکخستنی ئەژماری پارەدانەکانی تۆ (FastPay, FIB, ZainCash) -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>⚙️ ڕێکخستنی ئەژمارەکانی وەرگرتنی پارە (کۆمسیۆن) بۆ خۆت</h3>
+            <span class="block-tag">ئەم ژمارە و ئەژمارانە لە کاتی حجزکردن پیشانی گەشتیار و خاوەن کەپر دەدرێن</span>
+          </div>
+
+          <form id="student-settings-form" class="student-form-grid" onsubmit="saveStudentSettings(event)">
+            
+            <div class="form-group">
+              <label>ژمارەی فاست پەی (FastPay) ی تۆ:</label>
+              <input type="text" id="setting-fastpay" class="form-control ltr-input" value="0770 842 5532" required>
+              <small class="hint-text">گەشتیار پێشەکی 5,000 د.ع ی کۆمسیۆن ڕاستەوخۆ دەخاتە سەر ئەم ژمارەیە</small>
+            </div>
+
+            <div class="form-group">
+              <label>ئەژمێری بانکی یان کۆدی FIB ی تۆ:</label>
+              <input type="text" id="setting-fib" class="form-control ltr-input" value="FIB-STUDENT-2026" required>
+              <small class="hint-text">بۆ گواستنەوەی خێرا بە بەرنامەی First Iraqi Bank</small>
+            </div>
+
+            <div class="form-group">
+              <label>ژمارەی زەین کاش (ZainCash) ی تۆ:</label>
+              <input type="text" id="setting-zaincash" class="form-control ltr-input" value="0770 842 5532">
+              <small class="hint-text">ئارەزوومەندانە ئەگەر ئەژماری زەین کاشت هەیە</small>
+            </div>
+
+            <div class="form-group">
+              <label>مۆدێلی هەژمارکردنی کۆمسیۆن بۆ خۆت:</label>
+              <select id="setting-commission-type" class="form-control" onchange="toggleCommissionTypeUI(this.value)">
+                <option value="fixed">بڕی جێگیر بە دینار (Fixed IQD)</option>
+                <option value="percent">ڕێژەی لەسەدا (%) لە نرخی کەپر</option>
+              </select>
+              <small class="hint-text">دەتوانیت بڕی جێگیر دابنێیت (وەک 5,000) یان ڕێژەی لەسەدا (وەک 10%)</small>
+            </div>
+
+            <div class="form-group" id="group-commission-fixed">
+              <label>بڕی کۆمسیۆنی جێگیر بۆ هەر حجزێک (دینار):</label>
+              <input type="number" id="setting-commission" class="form-control" value="5000" step="1000" min="2000" max="50000">
+              <small class="hint-text">پێشنیار دەکرێت 5,000 د.ع بێت تا گەشتیار زوو رازی بێت</small>
+            </div>
+
+            <div class="form-group" id="group-commission-percent" style="display: none;">
+              <label>ڕێژەی لەسەدا لە نرخی کەپر (%):</label>
+              <input type="number" id="setting-commission-percent" class="form-control" value="10" step="1" min="3" max="30">
+              <small class="hint-text">نموونە: 10% لە کەپری 60,000 دیناری دەکاتە 6,000 د.ع کۆمسیۆن</small>
+            </div>
+
+            <div class="form-group">
+              <label>کۆدی نهێنی چوونەژوورەوەی بەڕێوەبەر (PIN):</label>
+              <input type="text" id="setting-admin-pin" class="form-control ltr-input" value="2026" required>
+              <small class="hint-text">بۆ ئەوەی کەس نەتوانێت بەبێ ئەم کۆدە سەیری داهاتەکانت بکات</small>
+            </div>
+
+            <div class="form-group">
+              <label>لینکی دابەزاندنی ڕاستەوخۆی فایلی Android APK:</label>
+              <input type="text" id="setting-apk-url" class="form-control ltr-input" value="/downloads/kurd-cabin.apk" placeholder="/downloads/kurd-cabin.apk یان لینکی GitHub/Drive">
+              <small class="hint-text">بۆ دابەزاندنی ئەپەکە وەک APK بەبێ ستۆرەکان</small>
+            </div>
+
+            <div class="form-group full-width">
+              <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700;">
+                <input type="checkbox" id="setting-require-otp" style="width:18px; height:18px;">
+                <span>پێویستبوونی پشتڕاستکردنەوەی ژمارە بە کۆدی OTP پێش حجزکردن (Strict Phone OTP)</span>
+              </label>
+            </div>
+
+            <div class="form-group full-width" style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button type="submit" class="btn-primary" style="flex: 1; min-width: 200px;">
+                <span>پاشەکەوتکردنی گۆڕانکارییەکان 💾</span>
+              </button>
+              <a href="logos.html" target="_blank" style="flex: 1; min-width: 220px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 12px 20px; border-radius: var(--radius-md); font-weight: 700; background: #0f172a; border: 1.5px solid #0ea5e9; color: #38bdf8; transition: var(--transition);">
+                <span>🎨 هەڵبژاردن و گۆڕینی لۆگۆی پلاتفۆرم (٨ لۆگۆ)</span>
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <!-- بەڕێوەبردنی تایبەتی خاوەن کەپرەکان (تەنها بۆ بەڕێوەبەر) -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>🔑 بەڕێوەبردنی پۆرتالی خاوەن کەپرەکان (تەنها خۆت دەیبینیت)</h3>
+            <span class="block-tag">لینکی تایبەت بنێرە یان خۆت هەژمار بۆ خاوەن کەپرەکان دروست بکە</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" class="btn-primary" onclick="copyAdminSecretLink()">
+              <span>🔐 کۆپیکردنی لینکی ئەدمین (?portal=admin)</span>
+            </button>
+            <button type="button" class="btn-primary" style="background: #0284c7;" onclick="copyOwnerSecretLink()">
+              <span>📋 کۆپیکردنی لینکی خاوەن کەپر (?portal=owner)</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="shareOwnerLinkWhatsApp()">
+              <span>💬 ناردنی لینک لە واتسئەپ</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="openAdminOwnerPortalDirectly()">
+              <span>🏡 کردنەوەی پۆرتالی خاوەن کەپر</span>
+            </button>
+          </div>
+          <div style="background: rgba(15,23,42,0.7); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 10px 14px; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 16px; direction: ltr; text-align: left;">
+            <div>🔐 <strong>Admin URL:</strong> <span style="color:#38bdf8;">https://kurdcabin.infinityfreeapp.com/?portal=admin</span></div>
+            <div style="margin-top:4px;">🏡 <strong>Owner URL:</strong> <span style="color:#34d399;">https://kurdcabin.infinityfreeapp.com/?portal=owner</span></div>
+          </div>
+          <form id="admin-quick-owner-form" class="student-form-grid" onsubmit="adminCreateOwnerProfile(event)">
+            <div class="form-group">
+              <label>ناوی خاوەن کەپر:</label>
+              <input type="text" id="admin-new-owner-name" class="form-control" placeholder="نموونە: مام عومەر دووکانی" required>
+            </div>
+            <div class="form-group">
+              <label>ژمارەی مۆبایل:</label>
+              <input type="tel" id="admin-new-owner-phone" class="form-control ltr-input" placeholder="0770 842 5532" required>
+            </div>
+            <div class="form-group">
+              <label>وشەی نهێنی بۆی:</label>
+              <input type="text" id="admin-new-owner-pass" class="form-control ltr-input" placeholder="Kurd#2026" minlength="6" required>
+            </div>
+            <div class="form-group">
+              <label>ناوچە و ئەژماری FIB:</label>
+              <input type="text" id="admin-new-owner-fib" class="form-control ltr-input" placeholder="FIB-DUKAN-99" required>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn-primary">
+                <span>➕ دروستکردنی پڕۆفایلی خاوەن کەپر ئێستا</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- خشتەی گشت مامەڵەکانی کۆمسیۆن -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>مێژووی وەرگرتنی کۆمسیۆنەکانی تۆ لە حجزەکان</h3>
+            <span class="block-tag">وردەکاری هەموو ئەو بڕە پارانەی وەک خوێندکار قازانجت کردووە</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ژمارەی حجز</th>
+                  <th>ناوی گەشتیار</th>
+                  <th>کەپر و شوێن</th>
+                  <th>بەرواری سەردان</th>
+                  <th>کۆی نرخی کەپر</th>
+                  <th>قازانجی تۆ (کۆمسیۆن)</th>
+                  <th>شێوازی پارەدان</th>
+                  <th>دۆخ</th>
+                </tr>
+              </thead>
+              <tbody id="student-transactions-tbody">
+                <!-- پڕدەکرێتەوە لە جاڤاسکریپت -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- بەشی پیشاندانی فیدباک و پێشنیاری گەشتیاران و بەکارهێنەران بۆ بەڕێوەبەر -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>⭐ فیدباک و پێشنیارە وەرگیراوەکان لە بەکارهێنەران</h3>
+            <span class="block-tag" id="admin-feedbacks-badge">0 فیدباک تۆمارکراوە</span>
+          </div>
+          <div id="admin-feedbacks-container" class="admin-feedbacks-list">
+            <!-- پڕدەکرێتەوە لە جاڤاسکریپت -->
+          </div>
+        </div>
+
+        <!-- بەشی گەشتیارە تۆمارکراوەکان (داتابەیسی ئەکاونتی بەکارهێنەران) -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>👥 گەشتیارە تۆمارکراوەکان (هەژماری بەکارهێنەران)</h3>
+            <span class="block-tag" id="admin-tourists-badge">0 گەشتیار تۆمارکراوە</span>
+          </div>
+          <div id="admin-tourists-container" class="admin-feedbacks-list">
+            <!-- پڕدەکرێتەوە لە جاڤاسکریپت -->
+          </div>
+        </div>
+
+        <!-- بەشی نامە و داواکارییەکانی بۆت و واتسئەپ (BOT INBOX) -->
+        <div class="owner-section-block">
+          <div class="block-header">
+            <h3>🤖 نامە و داواکارییەکانی بۆت و واتسئەپ (Bot Inbox)</h3>
+            <span class="block-tag" id="admin-bot-inquiries-badge">0 نامە تۆمارکراوە</span>
+          </div>
+          <div id="admin-bot-inquiries-container" class="admin-feedbacks-list">
+            <!-- پڕدەکرێتەوە لەلایەن js/bot.js -->
+          </div>
+        </div>
+
+        <!-- چاودێری تەندروستی سیستەم، تاقیکردنەوەی خۆکار و باکئەپی پارێزراو -->
+        <div class="owner-section-block" id="admin-monitor-panel">
+          <div class="block-header">
+            <h3>🛡️ چاودێری تەندروستی سیستەم، تاقیکردنەوە و باکئەپی پارێزراو</h3>
+            <span class="block-tag">تێچووی ٠$ — پشکنینی ١٢ خاڵ، تۆماری هەڵە و باکئەپی JSON/Excel</span>
+          </div>
+          <div id="admin-monitor-stats" class="stats-cards-grid" style="margin-bottom:14px;"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button type="button" class="btn-primary" style="background:linear-gradient(135deg,#059669,#0284c7);" onclick="triggerPwaInstall()">
+              <span data-i18n="pwaInstallDashboardBtn">📲 دابەزاندنی ئەپەکە وەک بەرنامەی مۆبایل</span>
+            </button>
+            <button type="button" class="btn-primary" onclick="runAdminSelfTestUI()">
+              <span>🧪 تاقیکردنەوەی خۆکاری ١٢ خاڵ</span>
+            </button>
+            <button type="button" class="btn-primary" style="background:#0284c7;" onclick="downloadFullPlatformBackup()">
+              <span>💾 باکئەپی تەواوی پلاتفۆرم (JSON)</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="downloadBookingsCSV()">
+              <span>📊 دابەزاندنی حجزەکان (Excel CSV)</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('admin-backup-restore-input').click()">
+              <span>🔄 گەڕاندنەوەی باکئەپ</span>
+            </button>
+            <input type="file" id="admin-backup-restore-input" accept="application/json,.json" class="hidden" onchange="restorePlatformBackupFromFile(event)">
+            <button type="button" class="btn-secondary" onclick="clearMonitorErrorLogs()">
+              <span>🧹 پاککردنەوەی تۆماری هەڵەکان</span>
+            </button>
+          </div>
+          <div id="admin-selftest-results" style="margin-bottom:14px;"></div>
+          <div style="font-size:0.86rem; font-weight:700; color:#cbd5e1; margin-bottom:8px;">تۆماری هەڵە تەکنیکییەکان (Error Telemetry):</div>
+          <div id="admin-error-logs-list"></div>
+        </div>
+
+        <!-- ڕێنمایی تایبەت بۆ خوێندکار: چۆن ئەم پلاتفۆرمە بکەیتە داهاتی بەردەوام -->
+        <div class="student-guide-card">
+          <div class="guide-header">
+            <span class="guide-icon">💡</span>
+            <h3>چۆن وەک خوێندکارێک لە ڕێگەی ئەم وێبسایتەوە لە هاویندا مانگانە زیاتر لە 1,000,000 د.ع دەستکەوتت هەبێت؟</h3>
+          </div>
+          <div class="guide-steps-grid">
+            <div class="guide-step">
+              <div class="step-num">١</div>
+              <h4>سەردانکردنی کەپرەکانی دووکان و بێخاڵ</h4>
+              <p>ڕۆژێک سەردانی کەپرەکانی کەنار دووکان یان کۆنەماس بکە، ژمارەی مۆبایلی خاوەن کەپرەکان وەرگرە و پێیان بڵێ کەپڕەکەت لە وێبسایتەکەمان دادەنێین و بێ بەرامبەر گەشتیارت بۆ دێنین.</p>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">٢</div>
+              <h4>دانانی کۆمسیۆنی 5,000 دیناری</h4>
+              <p>گەشتیار کاتێک حجز دەکات، 5,000 دینار بە فاست پەی یان FIB دەنێرێت بۆ تۆ وەک پێشەکی دڵنیایی حجزکردن تا خاوەن کەپر کەپرەکەی بۆ ڕابگرێت. ئەوە قازانجی ڕاستەوخۆی گیرفانی تۆیە!</p>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">٣</div>
+              <h4>بەرزکردنەوەی کەپرەکان بۆ VIP</h4>
+              <p>کاتێک خاوەن کەپرەکە دەبینێت ڕۆژانە گەشتیاری بۆ دێت، پێی بڵێ بە 25,000 دینار مانگانە دەیکەینە VIP و لە یەکەمین ڕیزی ماڵپەڕ نیشانی دەدەین.</p>
+            </div>
+
+            <div class="guide-step">
+              <div class="step-num">٤</div>
+              <h4>بڵاوکردنەوە لە تیکتۆک و ئینستاگرام</h4>
+              <p>ڤیدیۆی کورت لەسەر کەپرە فێنکەکانی سەر ئاو دروست بکە بە ناونیشانی "چۆن بە 5 خولەک لە ماڵەوە کەپری دووکان حجز بکەیت لە Kurd Cabin" خەڵک بە لێشاو دێنە سەری!</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: نەخشەی کارلێکی (INTERACTIVE MAP VIEW) ==================== -->
+    <section id="map-view" class="view-section">
+      <div class="container map-view-container">
+        <div class="map-top-switcher">
+          <button type="button" class="map-mode-btn active" id="map-mode-cabins" onclick="setMapMode('cabins')" data-i18n="mapModeExplore">گەڕان</button>
+          <button type="button" class="map-mode-btn" id="map-mode-gems" onclick="setMapMode('gems')" data-i18n="mapModeGems">شوێنە نایابەکان</button>
+        </div>
+
+        <div class="map-filter-pills" id="map-filter-pills">
+          <button type="button" class="region-pill active" onclick="setMapPriceFilter('all', this)" data-i18n="mapFilterAll">هەموو نرخەکان</button>
+          <button type="button" class="region-pill" onclick="setMapPriceFilter('under50', this)" data-i18n="mapFilterUnder50">ژێر ٥٠,٠٠٠</button>
+          <button type="button" class="region-pill" onclick="setMapPriceFilter('vip', this)" data-i18n="mapFilterVip">تەنها VIP</button>
+        </div>
+
+        <div class="interactive-map-frame">
+          <div class="gmap-layer-switcher">
+            <button type="button" class="gmap-layer-btn active" id="gmap-btn-street" onclick="setGoogleMapLayer('m')" data-i18n="mapLayerStreet">🗺️ نەخشە</button>
+            <button type="button" class="gmap-layer-btn" id="gmap-btn-sat" onclick="setGoogleMapLayer('y')" data-i18n="mapLayerSat">🛰️ مانگی دەستکرد</button>
+          </div>
+          <div id="kurd-leaflet-map" class="kurd-leaflet-map"></div>
+          <div id="map-selected-preview" class="map-selected-preview hidden"></div>
+        </div>
+
+        <div class="map-pins-grid" id="map-pins-grid" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ڤیدیۆی ڕیلز (TIKTOK-STYLE VERTICAL REELS STAGE) ==================== -->
+    <section id="reels-view" class="view-section">
+      <div class="reels-vertical-stage" id="reels-vertical-stage"></div>
+    </section>
+
+    <!-- ==================== TAB 6: تۆمارەکان و حجزەکانم (BOOKINGS VIEW) ==================== -->
+    <section id="bookings-view" class="view-section">
+      <div class="container bookings-view-container">
+        <div class="view-top-header">
+          <h2 class="section-heading-dark" data-i18n="bookingsPageTitle">تۆمارەکان و حجزەکانم</h2>
+        </div>
+
+        <div class="bookings-search-bar">
+          <span>🔍</span>
+          <input type="text" id="bookings-view-search" oninput="renderBookingsView()" data-i18n-placeholder="bookingsSearchPlaceholder" placeholder="بە دوای داواکارییەکانتدا بگەڕێ...">
+        </div>
+
+        <div class="bookings-trips-header">
+          <h3 data-i18n="bookingsMyTripsTitle">گەشتەکانم</h3>
+          <button type="button" class="btn-link-accent" onclick="openTripPlannerModal()" data-i18n="bookingsPlanBtn">+ با گەشتێکت بۆ ڕێکبخەین!</button>
+        </div>
+
+        <div class="trip-planner-banner" onclick="openTripPlannerModal()" style="margin-bottom: 18px;">
+          <div class="trip-planner-icon-box">💼</div>
+          <div class="trip-planner-text">
+            <h3 data-i18n="plannerBannerTitle">گەشتەکەت پلان بکە</h3>
+            <p data-i18n="plannerBannerDesc">ناوچە و ژمارەی کەسەکان هەڵبژێرە و ئێمە باشترین کەپر و بەرنامەت بۆ ڕێکدەخەین</p>
+          </div>
+        </div>
+
+        <div class="bookings-status-pills" id="bookings-status-pills">
+          <button type="button" class="region-pill active" data-status="all" onclick="setBookingsStatusFilter('all', this)" data-i18n="bookingsTabAll">هەمووی</button>
+          <button type="button" class="region-pill" data-status="paid" onclick="setBookingsStatusFilter('paid', this)" data-i18n="bookingsTabPaid">پارەدراوەکان</button>
+          <button type="button" class="region-pill" data-status="approved" onclick="setBookingsStatusFilter('approved', this)" data-i18n="bookingsTabApproved">پەسەندکراوەکان</button>
+          <button type="button" class="region-pill" data-status="pending" onclick="setBookingsStatusFilter('pending', this)" data-i18n="bookingsTabPending">چاوەڕوان</button>
+        </div>
+
+        <div id="bookings-view-list" class="bookings-view-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: پڕۆفایل (TRIPAL-STYLE PROFILE HUB) ==================== -->
+    <section id="profile-view" class="view-section">
+      <div class="container profile-view-container">
+        <div class="view-top-header">
+          <h2 class="section-heading-dark" data-i18n="profilePageTitle">پڕۆفایل</h2>
+        </div>
+
+        <div class="tripal-profile-card">
+          <div class="tripal-avatar-circle" id="pv-avatar-initials">K</div>
+          <h3 id="pv-user-name" class="tripal-profile-name">گەشتیاری خۆشەویست</h3>
+          <p id="pv-user-tier" class="tripal-profile-tier">🌿 گەشتیاری برۆنزی</p>
+
+          <div class="tripal-profile-stats">
+            <div class="tp-stat-box">
+              <strong id="pv-stat-trips">0</strong>
+              <span data-i18n="profileStatTrips">گەشتەکان</span>
+            </div>
+            <div class="tp-stat-box">
+              <strong id="pv-stat-points">100</strong>
+              <span data-i18n="profileStatPoints">ئەستێرەکان</span>
+            </div>
+            <div class="tp-stat-box">
+              <strong id="pv-stat-favs">0</strong>
+              <span data-i18n="profileStatFavs">دڵخوازەکان</span>
+            </div>
+            <div class="tp-stat-box">
+              <strong id="pv-stat-bookings">0</strong>
+              <span data-i18n="profileStatBookings">حجزەکان</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-edit-profile-outline" onclick="handleProfileEditClick()">
+            <span>✏️</span>
+            <span data-i18n="profileEditBtn">چاکردنی پڕۆفایل</span>
+          </button>
+        </div>
+
+        <!-- ئاستی گەشتیار -->
+        <div class="profile-level-bar-card">
+          <div class="level-bar-top">
+            <span data-i18n="profileLevelLabel">ئاستی گەشتیار</span>
+            <strong id="pv-level-badge">Level 1 • 100 XP</strong>
+          </div>
+          <div class="level-progress-track">
+            <div class="level-progress-fill" id="pv-level-progress" style="width: 25%;"></div>
+          </div>
+        </div>
+
+        <!-- لیستی ئامراز و ڕێکخستنەکان -->
+        <div class="profile-menu-list">
+          <button type="button" class="pmenu-item" onclick="switchBottomTab('bookings')">
+            <span class="pmenu-icon">🎟️</span>
+            <span class="pmenu-text" data-i18n="profileMenuTickets">بلیت و حجزەکانم</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openFavoritesModal()">
+            <span class="pmenu-icon">🔖</span>
+            <span class="pmenu-text" data-i18n="profileMenuSaved">شوێنە هەڵگیراوەکان</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openGemPlacesView()">
+            <span class="pmenu-icon">💎</span>
+            <span class="pmenu-text" data-i18n="profileMenuGems">شوێنە نایابەکان (Gem Places)</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="sharePlatformInvite()">
+            <span class="pmenu-icon">👥</span>
+            <span class="pmenu-text" data-i18n="profileMenuInvite">بانگێشتکردنی هاوڕێیان</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openLanguageModal()">
+            <span class="pmenu-icon">🌐</span>
+            <span class="pmenu-text" data-i18n="profileMenuLanguage">زمان</span>
+            <span class="pmenu-subvalue" id="pv-lang-value">کوردی (KU)</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openAppearanceModal()">
+            <span class="pmenu-icon">🌗</span>
+            <span class="pmenu-text" data-i18n="profileMenuAppearance">ڕووخسار</span>
+            <span class="pmenu-subvalue" id="pv-theme-value" data-i18n="appearanceSystem">سیستەم</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" id="profile-install-app-btn" onclick="triggerPwaInstall()">
+            <span class="pmenu-icon">📲</span>
+            <span class="pmenu-text" data-i18n="profileMenuInstallApp">دابەزاندنی ئەپەکە</span>
+            <span class="pwa-status-chip" id="pwa-install-status-badge">📲 App</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openAboutModal()">
+            <span class="pmenu-icon">ℹ️</span>
+            <span class="pmenu-text" data-i18n="profileMenuAbout">دەربارەی کورد کەپر</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openLegalModal('privacy')">
+            <span class="pmenu-icon">⚖️</span>
+            <span class="pmenu-text" data-i18n="profileMenuLegal">یاسا و پاراستنی نهێنی</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item" onclick="openFeedbackModal()">
+            <span class="pmenu-icon">🎧</span>
+            <span class="pmenu-text" data-i18n="profileMenuSupport">پەیوەندی بە پشتگیری</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+          <button type="button" class="pmenu-item pmenu-auth-btn" id="pv-auth-action-btn" onclick="handleProfileAuthAction()">
+            <span class="pmenu-icon">🚪</span>
+            <span class="pmenu-text" id="pv-auth-action-text" data-i18n="profileMenuLogin">چوونەژوورەوە / دروستکردنی هەژمار</span>
+            <span class="pmenu-arrow">‹</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: شوێنە نایابەکان (GEM PLACES VIEW) ==================== -->
+    <section id="gem-places-view" class="view-section">
+      <div class="container gem-places-container">
+        <div class="gem-header-row">
+          <button type="button" class="btn-gem-back" onclick="switchBottomTab('home')">
+            <span>→</span>
+            <span data-i18n="gemBackBtn">گەڕانەوە</span>
+          </button>
+          <div>
+            <h2 class="section-heading-dark" style="margin-bottom: 2px;" data-i18n="gemTitle">شوێنە نایابەکان (Gem Places)</h2>
+            <p class="view-subtext" data-i18n="gemSubtitle">سروشتی شاراوە، ڕێگەوبان و جۆری ئۆتۆمبێلی گونجاو بۆ گەیشتن</p>
+          </div>
+        </div>
+
+        <div class="bookings-search-bar" style="margin-bottom: 18px;">
+          <span>🔍</span>
+          <input type="text" id="gem-places-search" oninput="renderGemPlacesView()" data-i18n-placeholder="gemSearchPlaceholder" placeholder="گەڕان بۆ شوێنە نایابەکان...">
+        </div>
+
+        <div class="gem-places-list" id="gem-places-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: چاکردنی پڕۆفایل (TRIPAL-STYLE EDIT PROFILE VIEW) ==================== -->
+    <section id="edit-profile-view" class="view-section">
+      <div class="container edit-profile-container">
+        <div class="edit-profile-topbar">
+          <button type="button" class="ep-back-btn" onclick="switchBottomTab('profile')" aria-label="گەڕانەوە">→</button>
+          <h2 class="ep-topbar-title" data-i18n="editProfileTitle">چاکردنی پڕۆفایل</h2>
+          <button type="button" class="ep-save-btn" onclick="saveTripalEditProfile()" data-i18n="editProfileSave">هەڵگرتن</button>
+        </div>
+
+        <div class="ep-avatar-wrapper">
+          <div class="ep-avatar-circle" id="ep-avatar-circle" onclick="document.getElementById('ep-avatar-file').click()">
+            <span id="ep-avatar-letter">K</span>
+            <img id="ep-avatar-img" src="" alt="Avatar" class="hidden">
+            <span class="ep-camera-badge">📷</span>
+          </div>
+          <input type="file" id="ep-avatar-file" accept="image/*" class="hidden" onchange="handleEditProfileAvatarUpload(event)">
+        </div>
+
+        <div class="ep-fields-stack">
+          <div class="ep-floating-field">
+            <label for="ep-username-input" data-i18n="editUsernameLabel">ناوی بەکارهێنەر</label>
+            <input type="text" id="ep-username-input" placeholder="kurd_traveler">
+          </div>
+
+          <div class="ep-floating-field">
+            <label for="ep-fullname-input" data-i18n="editFullNameLabel">ناوی تەواو</label>
+            <input type="text" id="ep-fullname-input" placeholder="دیلان هادی">
+          </div>
+
+          <div class="ep-floating-field">
+            <label for="ep-bio-input" data-i18n="editBioLabel">کورتەباس</label>
+            <textarea id="ep-bio-input" rows="3" placeholder="..."></textarea>
+          </div>
+
+          <div class="ep-floating-field">
+            <label for="ep-city-input" data-i18n="touristCityLabel">شار یان پارێزگا:</label>
+            <select id="ep-city-input">
+              <option value="سلێمانی">سلێمانی / السليمانية</option>
+              <option value="هەولێر">هەولێر / أربيل</option>
+              <option value="دهۆک">دهۆک / دهوك</option>
+              <option value="هەڵەبجە">هەڵەبجە / حلبجة</option>
+              <option value="کەرکووک">کەرکووک / كركوك</option>
+              <option value="بەغدا">بەغدا / بغداد</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ep-login-methods-section">
+          <h3 data-i18n="editLoginMethodsTitle">چۆن دەچیتە ژوورەوە</h3>
+          <p data-i18n="editLoginMethodsSub">ڕێگایەکی تر زیاد بکە بۆ کردنەوەی هەمان هەژمار — مۆبایل، ئیمەیڵ، یان Google.</p>
+
+          <div class="ep-methods-card">
+            <div class="ep-method-row">
+              <span class="ep-method-icon">📞</span>
+              <div class="ep-method-info">
+                <strong data-i18n="editMethodPhone">مۆبایل</strong>
+                <span id="ep-method-phone-val" class="ltr-text">+964 770 842 5532</span>
+              </div>
+              <span class="ep-verified-check">✓</span>
+            </div>
+
+            <div class="ep-method-row">
+              <span class="ep-method-icon">✉️</span>
+              <div class="ep-method-info">
+                <strong data-i18n="editMethodEmail">ئیمەیڵ</strong>
+                <span id="ep-method-email-val" data-i18n="editMethodEmailSub">بە ئیمەیڵ و وشەی نهێنی بچۆ ژوورەوە</span>
+              </div>
+              <button type="button" class="ep-add-link-btn" onclick="promptLinkLoginMethod('email')" id="ep-email-action-btn" data-i18n="editAddBtn">زیادکردن</button>
+            </div>
+
+            <div class="ep-method-row">
+              <span class="ep-method-icon">G</span>
+              <div class="ep-method-info">
+                <strong data-i18n="editMethodGoogle">Google</strong>
+                <span id="ep-method-google-val">Gmail</span>
+              </div>
+              <button type="button" class="ep-add-link-btn" onclick="promptLinkLoginMethod('google')" id="ep-google-action-btn" data-i18n="editAddBtn">زیادکردن</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. مۆداڵی حجزکردنی کەپر (BOOKING MODAL) -->
+  <div class="modal-backdrop hidden" id="booking-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🌿</span>
+          <h3 id="booking-modal-title" data-i18n="bookingModalTitle">حجزکردنی کەپر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('booking-modal')">×</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- ئاگاداری وەشانی تاقیکاری لەناو مۆداڵ -->
+        <div class="demo-modal-alert">
+          <span class="demo-alert-icon">⚠️</span>
+          <div class="demo-alert-text">
+            <strong>وەشانی ئەزموونی و تاقیکاری (Demo Mode)</strong>
+            <p data-i18n="demoBookingNotice">ئەم پلاتفۆرمە لە قۆناغی تاقیکردنەوەدایە. ژمارەکانی مۆبایل و ژمارەی ئەژماری FIB تەنها نموونەیین، پێویست ناکات هیچ پارەیەکی ڕاستەقینە بنێریت.</p>
+          </div>
+        </div>
+
+        <!-- پوختەی کەپری هەڵبژێردراو -->
+        <div class="selected-cabin-summary" id="booking-cabin-preview">
+          <!-- پڕدەکرێتەوە -->
+        </div>
+
+        <!-- بێنەری زیرەکی هەژماری گەشتیار (پڕکردنەوەی خۆکار یان پێشنیاری خۆتۆمارکردن) -->
+        <div id="booking-tourist-banner" class="booking-tourist-banner"></div>
+
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+          <input type="hidden" id="booking-cabin-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="bookingNameLabel">ناوی سیانی گەشتیار: *</label>
+              <input type="text" id="booking-customer-name" class="form-control" data-i18n-placeholder="bookingNamePlaceholder" placeholder="نموونە: ئارام ئەحمەد کەریم" required>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="bookingPhoneLabel">ژمارەی مۆبایل (پەیوەندی/واتسئەپ): *</label>
+              <input type="tel" id="booking-customer-phone" class="form-control ltr-input" placeholder="0770 842 5532" oninput="onBookingPhoneInputChanged()" required>
+              <div class="otp-verify-row">
+                <button type="button" id="booking-otp-send-btn" class="btn-otp-action" onclick="requestBookingPhoneOtp()" data-i18n="otpSendBtn">🔐 ناردنی کۆدی OTP</button>
+                <span id="booking-otp-status" class="otp-status-badge"></span>
+              </div>
+              <div id="booking-otp-panel" class="otp-panel hidden">
+                <div class="otp-panel-row">
+                  <input type="text" id="booking-otp-code" class="form-control ltr-input" inputmode="numeric" maxlength="6" data-i18n-placeholder="otpPlaceholder" placeholder="٦ ژمارە">
+                  <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.8rem;" onclick="confirmBookingPhoneOtp()" data-i18n="otpVerifyBtn">پشتڕاستکردنەوە</button>
+                </div>
+                <div id="booking-otp-hint" class="otp-hint-text"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-i18n="bookingDateLabel">بەرواری سەردان: *</label>
+              <input type="date" id="booking-date" class="form-control" onchange="checkSelectedBookingDate()" required>
+              <div id="booking-date-availability" class="booking-date-status" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="bookingGuestsLabel">ژمارەی کەسەکان: *</label>
+              <select id="booking-guests" class="form-control">
+                <option value="2">2</option>
+                <option value="4">4</option>
+                <option value="6" selected>6</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+                <option value="12">12</option>
+                <option value="15">15+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="bookingNotesLabel">تێبینی یان داواکاری تایبەت (ئارەزوومەندانە):</label>
+            <input type="text" id="booking-notes" class="form-control" data-i18n-placeholder="bookingNotesPlaceholder" placeholder="وەک: پێویستمان بە مەنقەڵی گەورەیە، لە کاتژمێر ١٠ی بەیانی دەگەین...">
+          </div>
+
+          <!-- شیکردنەوەی بڕی پارە و کۆمسیۆنی پلاتفۆرم -->
+          <div class="price-breakdown-box">
+            <div class="breakdown-row">
+              <span data-i18n="bookingRateLabel">کرێی ڕۆژانەی کەپر بۆ خاوەن کەپر:</span>
+              <strong id="booking-cabin-rate">45,000 د.ع</strong>
+            </div>
+
+            <div class="breakdown-row text-emerald">
+              <span data-i18n="bookingDepositLabel">پێشەکی دڵنیایی حجزکردن و گەرەنتی شوێن:</span>
+              <strong id="booking-student-fee">5,000 د.ع</strong>
+            </div>
+
+            <div class="breakdown-divider"></div>
+
+            <div class="breakdown-row total-row">
+              <span data-i18n="bookingTotalLabel">کۆی تێچووی حجزەکە:</span>
+              <strong id="booking-total-calc">45,000 د.ع</strong>
+            </div>
+
+            <p class="deposit-explanation">
+              💡 <strong>تێبینی گەرەنتی:</strong> بڕی <span id="booking-deposit-note">5,000</span> د.ع وەک پێشەکی دڵنیایی حجز دەدرێت بۆ ئەوەی شوێنەکەت بۆ ڕابگیرێت و بەتاڵ نەبێتەوە. بڕی ماوە کە دەکاتە (<span id="booking-remainder-note">40,000</span> د.ع) لە کاتی گەیشتنت بە شێوەی ڕاستەوخۆ دەیدەیت بە خاوەن کەپر.
+            </p>
+          </div>
+
+          <!-- شێوازی پارەدانی پێشەکی -->
+          <div class="form-group payment-method-group">
+            <label data-i18n="bookingPayMethodTitle">شێوازی پارەدانی پێشەکی دڵنیایی (5,000 د.ع):</label>
+            <div class="payment-options-grid">
+              
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="FIB" checked onchange="toggleManualPayHint(false)">
+                <div class="payment-inner">
+                  <span class="pay-icon">💳</span>
+                  <div class="pay-info">
+                    <strong>First Iraqi Bank (FIB)</strong>
+                    <small>کۆدی حەواڵە: <span id="modal-fib-code">FIB-DEMO-TEST (تاقیکاری)</span></small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="فاست پەی (FastPay)" onchange="toggleManualPayHint(false)">
+                <div class="payment-inner">
+                  <span class="pay-icon">📱</span>
+                  <div class="pay-info">
+                    <strong>فاست پەی (FastPay)</strong>
+                    <small>ژمارە: <span id="modal-fastpay-num">0770 842 5532</span></small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="زەین کاش (ZainCash)" onchange="toggleManualPayHint(false)">
+                <div class="payment-inner">
+                  <span class="pay-icon">📲</span>
+                  <div class="pay-info">
+                    <strong>زەین کاش (ZainCash)</strong>
+                    <small>ژمارە: <span id="modal-zaincash-num">0770 842 5532</span></small>
+                  </div>
+                </div>
+              </label>
+
+              <label class="payment-option-card">
+                <input type="radio" name="paymentMethod" value="واتسئەپ / کارتی مۆبایل" onchange="toggleManualPayHint(true)">
+                <div class="payment-inner">
+                  <span class="pay-icon">💬</span>
+                  <div class="pay-info">
+                    <strong data-i18n="payMethodManual">کارتی مۆبایل / حەواڵە / واتسئەپ (بێ کارتی بانکی)</strong>
+                    <small>ناردنی کارتی ئاسیاسێڵ یان کۆڕەک یان حەواڵە</small>
+                  </div>
+                </div>
+              </label>
+
+            </div>
+
+            <!-- ڕوونکردنەوەی تایبەت بۆ ئەوانەی کارتی بانکییان نییە -->
+            <div id="manual-pay-hint-box" class="manual-pay-hint-box" style="display: none; margin-top: 10px;">
+              <span class="hint-icon">💡</span>
+              <p data-i18n="payManualHint">
+                کارتی بانکت نییە؟ خەمت نەبێت! بە ناردنی کارتی باڵانسی ٥ هەزاری (ئاسیاسێڵ یان کۆڕەک) لە واتسئەپ یان حەواڵە، حجزەکەت دەستبەجێ پشتڕاست دەکرێتەوە.
+              </p>
+            </div>
+
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="booking-payment-ref" data-i18n="bookingPayRefLabel">ژمارەی حەواڵە یان ٤ ژمارەی کۆتایی پسوولە (ئارەزوومەندانە — بۆ خێرا پەسەندکردن):</label>
+              <input type="text" id="booking-payment-ref" class="form-control ltr-input" data-i18n-placeholder="bookingPayRefPlaceholder" placeholder="نموونە: TXN-8841 یان ٤ ژمارەی کۆتایی" maxlength="60">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal('booking-modal')" data-i18n="bookingCancelBtn">پەشیمانبوونەوە</button>
+            <button type="submit" class="btn-primary btn-submit-booking">
+              <span data-i18n="bookingSubmitBtn">تۆمارکردنی حجز و دەرکردنی پسوولە 🎫</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT US MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="about-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">ℹ️</span>
+          <h3 data-i18n="aboutTitle">دەربارەی پلاتفۆرمی کورد کەپر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('about-modal')">×</button>
+      </div>
+      <div class="modal-body" style="line-height: 1.8; color: #334155;">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <img src="icons/logo-1-mountain-river.svg" alt="کورد کەپر" style="width: 70px; height: 70px; margin-bottom: 10px;">
+          <h4 style="font-size: 1.3rem; color: #0f172a; margin-bottom: 4px;" data-i18n="brandTitle">کورد کەپر (Kurd Cabin)</h4>
+          <span style="display: inline-block; background: #ecfdf5; color: #059669; font-size: 0.82rem; padding: 4px 12px; border-radius: 999px; font-weight: 600;" data-i18n="brandBadge">کوردستان</span>
+        </div>
+        <p data-i18n="aboutDesc" style="font-size: 0.95rem; margin-bottom: 16px;">
+          کورد کەپر یەکەمین و پێشکەوتووترین پلاتفۆرمی تایبەت بە حجزکردنی کەپر، سەرکۆ و شوێنە گەشتیارییەکانی هەرێمی کوردستانە لە دووکان، بێخاڵ، کونەماسی، ڕواندز، گەلی عەلی بەگ و هەورامان. ئامانجمان ئاسانکارییە بۆ خێزانەکان تا بەبێ سەرگەردانبوون خۆشترین کات لە کەنار ئاوە فێنکەکان بەسەر بەرن.
+        </p>
+        <div style="background: #f8fafc; border-radius: 12px; padding: 14px; border: 1px solid #e2e8f0; font-size: 0.88rem;">
+          <div style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">✨ تایبەتمەندییە سەرەکییەکان:</div>
+          <ul style="padding-right: 20px; margin: 0; display: flex; flex-direction: column; gap: 4px;">
+            <li>حجزکردنی کەپری سەر ئاو بە گەرەنتی</li>
+            <li>بینینی لۆکەیشنی ورد لە Google Maps پێش ڕۆیشتن</li>
+            <li>فرەزمانی (کوردی و العربية) بۆ گەشتیارانی ناوخۆ و عێراق</li>
+            <li>سیستەمی تاقیکاری پارێزراو بۆ دڵنیایی بەکارهێنەران</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 2. مۆداڵی وردەکاری کەپر (DETAILS MODAL) -->
+  <div class="modal-backdrop hidden" id="details-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="details-modal-title">وردەکاری کەپر</h3>
+        <button class="modal-close-btn" onclick="closeModal('details-modal')">×</button>
+      </div>
+
+      <div class="modal-body" id="details-modal-content">
+        <!-- بە شێوازی داینامیکی پڕدەکرێتەوە -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3. مۆداڵی زیادکردنی کەپری نوێ بۆ خاوەن کەپر (ADD CABIN MODAL) -->
+  <div class="modal-backdrop hidden" id="add-cabin-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">➕</span>
+          <h3>تۆمارکردنی کەپری نوێ لە پلاتفۆرم</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('add-cabin-modal')">×</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="add-cabin-form" onsubmit="handleAddCabinSubmit(event)">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>ناوی کەپر: *</label>
+              <input type="text" id="new-cabin-name" class="form-control" placeholder="نموونە: کەپری کانی سپی سەر ئاوی دووکان" required>
+            </div>
+
+            <div class="form-group">
+              <label>ناوچەی گەشتیاری: *</label>
+              <select id="new-cabin-region" class="form-control" required>
+                <option value="دووکان">دووکان</option>
+                <option value="کونە ماسی">کونە ماسی</option>
+                <option value="بێخاڵ">بێخاڵ</option>
+                <option value="گەلی عەلی بەگ">گەلی عەلی بەگ</option>
+                <option value="بیارە">بیارە</option>
+                <option value="هەورامان">هەورامان</option>
+                <option value="ڕواندز">ڕواندز</option>
+                <option value="چنارۆک">چنارۆک</option>
+                <option value="ئەحمەد ئاوا">ئەحمەد ئاوا</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>پارێزگا یان شار: *</label>
+              <input type="text" id="new-cabin-gov" class="form-control" placeholder="نموونە: سلێمانی / دووکان" required>
+            </div>
+
+            <div class="form-group">
+              <label>تایبەتمەندی ئاو: *</label>
+              <input type="text" id="new-cabin-water" class="form-control" placeholder="نموونە: ئاوی فێنکی کانی، یان ئاوی قوڵ بۆ مەلە" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>نرخی ڕۆژانە (بە دیناری عێراقی د.ع): *</label>
+              <input type="number" id="new-cabin-price" class="form-control" placeholder="40000" min="15000" step="5000" required>
+            </div>
+
+            <div class="form-group">
+              <label>زۆرترین ژمارەی کەسەکان (قەبارە): *</label>
+              <input type="number" id="new-cabin-capacity" class="form-control" placeholder="10" min="2" max="50" required>
+            </div>
+          </div>
+
+          <!-- بەشی لۆکەیشنی وردی کەپر (GPS & Google Maps) -->
+          <div class="location-input-card" style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+              <label style="font-weight: 800; color: #0369a1; margin: 0;">📍 دیاریکردنی لۆکەیشن (شوێنی سەر نەخشە بۆ گەشتیار):</label>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-gps-detect" id="btn-detect-gps" onclick="detectOwnerGPS()">
+                  <span>🎯 شوێنی ئێستام (GPS)</span>
+                </button>
+                <button type="button" class="btn-gps-region-fill" onclick="fillRegionCenterCoords()">
+                  <span>🗺️ دیاریکردن بەپێی ناوچە</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="form-row" style="margin-bottom: 0;">
+              <div class="form-group">
+                <label>بەستەری Google Maps یان کۆردینەیت: *</label>
+                <input type="text" id="new-cabin-location-url" class="form-control ltr-input" placeholder="https://maps.google.com/?q=35.9333,44.9500 یان 35.9333,44.9500" oninput="handleLocationUrlInput(this.value)" required>
+                <small class="hint-text">لینکی Google Maps دابنێ، ژمارەی کۆردینەیت بنووسە، یان دوگمەی GPS دابگرە</small>
+              </div>
+              <div class="form-group">
+                <label>ناونیشانی وردی شوێن (بۆ گەشتیار): *</label>
+                <input type="text" id="new-cabin-location-desc" class="form-control" placeholder="نموونە: ڕێگای دووکان، لای ڕاستی پردە گەورەکە، بەرامبەر..." required>
+              </div>
+            </div>
+            <div id="location-picker-status" class="location-picker-status hidden"></div>
+            <input type="hidden" id="new-cabin-coords" value="">
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+              <label style="margin: 0;">وێنەی کەپر: *</label>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn-gps-detect" onclick="openUnsplashPickerModal()" style="background: #0284c7; border-color: #0284c7; color: #fff;">
+                  <span>📷 هەڵبژاردن لە Unsplash</span>
+                </button>
+                <label for="new-cabin-file-upload" class="btn-gps-detect" style="cursor: pointer; background: #059669; border-color: #059669; color: #fff; margin: 0;">
+                  <span>📁 ئەپلۆد لە مۆبایل</span>
+                </label>
+                <input type="file" id="new-cabin-file-upload" accept="image/*" style="display: none;" onchange="handleCabinPhotoUpload(event)">
+              </div>
+            </div>
+
+            <input type="url" id="new-cabin-image" class="form-control ltr-input" placeholder="https://..." value="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" oninput="updateCabinImagePreview(this.value)" required>
+            
+            <!-- پێشبینینی خێرای وێنە -->
+            <div id="new-cabin-image-preview" style="margin-top: 10px; height: 160px; border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1; background: #f1f5f9;">
+              <img id="new-cabin-preview-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="پێشبینینی وێنە" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div class="image-preset-btns" style="margin-top: 8px;">
+              <span>نموونەی خێرا:</span>
+              <button type="button" class="preset-btn" onclick="setImagePreset(1)">ڕووباری دووکان</button>
+              <button type="button" class="preset-btn" onclick="setImagePreset(2)">تاڤگەی بێخاڵ</button>
+              <button type="button" class="preset-btn" onclick="setImagePreset(3)">کانی کونە ماسی</button>
+              <button type="button" class="preset-btn" onclick="setImagePreset(4)">شاخی هەورامان</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>وەسف و تایبەتمەندییە دڵگیرەکانی کەپرەکەت: *</label>
+            <textarea id="new-cabin-desc" class="form-control" rows="3" placeholder="باسکردنی سێبەرەکە، پاکی ئاوەکە، مەنقەڵ، کارەبا و ئاسانکارییەکان..." required></textarea>
+          </div>
+
+          <!-- هەڵبژاردنی ئاسانکارییەکان -->
+          <div class="form-group">
+            <label>ئاسانکارییە بەردەستەکان لە کەپرەکەت:</label>
+            <div class="checkbox-grid" id="new-cabin-amenities">
+              <label><input type="checkbox" value="کەپری سەر ئاو" checked> کەپری سەر ئاو</label>
+              <label><input type="checkbox" value="سایەبان و دارین" checked> سایەبان و دارین</label>
+              <label><input type="checkbox" value="مەنقەڵ و ئامێری کەباب" checked> مەنقەڵ و ئامێری کەباب</label>
+              <label><input type="checkbox" value="کارەبای ۲۲۰ ڤۆڵت"> کارەبای ۲۲۰ ڤۆڵت</label>
+              <label><input type="checkbox" value="شوێنی مەلەکردن"> شوێنی مەلەکردن</label>
+              <label><input type="checkbox" value="پارکینیگی تایبەت"> پارکینیگی تایبەت</label>
+              <label><input type="checkbox" value="کانی سروشتی"> کانی سروشتی</label>
+              <label><input type="checkbox" value="دیمەنی تاڤگە"> دیمەنی تاڤگە</label>
+              <label><input type="checkbox" value="دەستشۆر و ئاودەست"> دەستشۆر و ئاودەست</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>ناوی خاوەن کەپر: *</label>
+              <input type="text" id="new-cabin-owner-name" class="form-control" value="کاک کاوە دووکانی" required>
+            </div>
+
+            <div class="form-group">
+              <label>ژمارەی مۆبایل بۆ پەیوەندی: *</label>
+              <input type="tel" id="new-cabin-owner-phone" class="form-control ltr-input" value="07708425532" required>
+            </div>
+          </div>
+
+          <div class="form-group vip-option-card">
+            <label class="vip-checkbox-label">
+              <input type="checkbox" id="new-cabin-vip">
+              <div>
+                <strong>🌟 بەرزکردنەوە بۆ کەپری VIP و پێشنیارکراو (+25,000 د.ع مانگانە بۆ پلاتفۆرم)</strong>
+                <p>کەپرەکەت بە ئەستێرەی زێڕین و ڕەنگی تایبەت لە سەرەتای ماڵپەڕ پێش هەموو کەپرەکانی تر نیشانی گەشتیاران دەدرێت.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal('add-cabin-modal')">داخستن</button>
+            <button type="submit" class="btn-primary">
+              <span>تۆمارکردنی کەپر لە سیستەم 🚀</span>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 4. مۆداڵی پسوولەی حجزکردن (BOOKING RECEIPT MODAL) -->
+  <div class="modal-backdrop hidden" id="receipt-modal">
+    <div class="modal-card receipt-card">
+      <div class="modal-header">
+        <h3>پسوولەی فەرمی حجزکردن | Kurd Cabin</h3>
+        <button class="modal-close-btn" onclick="closeModal('receipt-modal')">×</button>
+      </div>
+
+      <div class="modal-body" id="receipt-content">
+        <!-- پڕدەکرێتەوە -->
+      </div>
+
+      <div class="modal-footer receipt-footer">
+        <button class="btn-secondary" onclick="printReceipt()">چاپکردن یان پاشەکەوت وەک PDF 🖨️</button>
+        <button class="btn-primary btn-whatsapp" id="btn-whatsapp-share" onclick="sendWhatsAppConfirmation()">
+          <span>ناردن بۆ واتسئەپی خاوەن کەپر 💬</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 5. مۆداڵی حجزەکانم (MY BOOKINGS MODAL) -->
+  <div class="modal-backdrop hidden" id="my-bookings-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">📅</span>
+          <h3>حجزە تۆمارکراوەکانت</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('my-bookings-modal')">×</button>
+      </div>
+
+      <div class="modal-body" id="my-bookings-content">
+        <!-- لیستی حجزەکان -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 6. مۆداڵی دڵخوازەکان (FAVORITES MODAL) -->
+  <div class="modal-backdrop hidden" id="favorites-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">❤️</span>
+          <h3>کەپرە دڵخوازەکانت</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('favorites-modal')">×</button>
+      </div>
+
+      <div class="modal-body" id="favorites-content">
+        <!-- کەپرە دڵخوازەکان -->
+      </div>
+    </div>
+  </div>
+
+  <!-- پەیامی خێرای ئاگادارکردنەوە (TOAST NOTIFICATION) -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- دوگمەی گەڕانەوە بۆ سەرەوە بە جووڵەی نەرم (BACK TO TOP) -->
+  <button class="btn-back-to-top" id="btn-back-to-top" onclick="scrollToTop()" title="گەڕانەوە بۆ سەرەوە" aria-label="گەڕانەوە بۆ سەرەوە">
+    <span>▲</span>
+  </button>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-circle">🌊</span>
+          <span class="brand-name" data-i18n="footerBrandTitle">پلاتفۆرمی کورد کەپر - کوردستان</span>
+        </div>
+        <p class="footer-desc" data-i18n="footerDesc">
+          یەکەمین ماڵپەڕی تەواو بە زمانی کوردی تایبەت بە حجزکردنی کەپرەکانی دووکان، کونە ماسی، بێخاڵ، بیارە، هەورامان، گەلی عەلی بەگ و ڕواندز.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4 data-i18n="footerQuickLinks">دەستپێگەیشتنی خێرا</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="filterByRegionName('دووکان')" data-i18n="footerLinkDukan">کەپرەکانی دووکان</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByRegionName('کونە ماسی')" data-i18n="footerLinkKunamasi">کەپرەکانی کونە ماسی</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByRegionName('بێخاڵ')" data-i18n="footerLinkBekhal">سەرکۆکانی تاڤگەی بێخاڵ</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByRegionName('بیارە')" data-i18n="footerLinkHawraman">باخەکانی بیارە و هەورامان</a></li>
+          <li><a href="javascript:void(0)" onclick="filterByRegionName('گەلی عەلی بەگ')" data-i18n="footerLinkGali">گەلی عەلی بەگ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-platform-badge">
+        <h4 data-i18n="footerAboutTitle">دەربارەی پلاتفۆرمی کورد کەپر 🏔️</h4>
+        <p data-i18n="footerAboutDesc">پلاتفۆرمێکی فەرمییە بۆ دۆزینەوە و حجزکردنی کەپر و سەیرانگاکان لە سەرانسەری کوردستان. ئامانجمان خزمەتکردنی گەشتیاران و بەهێزکردنی کەرتی گەشتوگوزارە بە گەرەنتی و دڵنیایی تەواو.</p>
+        <div class="pay-methods-pills">
+          <span>First Iraqi Bank (FIB)</span>
+          <span>FastPay</span>
+          <span>ZainCash</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-flex">
+        <p data-i18n="footerCopyright">© 2026 کورد کەپر - هەموو مافەکان پارێزراوە بۆ خاوەنی پلاتفۆڕمی kurdcabin.</p>
+        <div class="footer-bottom-links" style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+          <a href="javascript:void(0)" onclick="openLegalModal('privacy')" style="color:#94a3b8; font-size:0.82rem; text-decoration:underline;" data-i18n="legalTabPrivacy">پاراستنی نهێنی</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color:#94a3b8; font-size:0.82rem; text-decoration:underline;" data-i18n="legalTabTerms">مەرجەکان</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('cancel')" style="color:#94a3b8; font-size:0.82rem; text-decoration:underline;" data-i18n="legalTabCancel">هەڵوەشاندنەوەی حجز</a>
+          <span class="love-text" data-i18n="footerMadeWithLove">دروستکراوە بە خۆشەویستی بۆ سروشتی جوانی کوردستان ❤️⛰️</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. مۆداڵی چوونەژوورەوەی نهێنی بەڕێوەبەر (ADMIN LOGIN MODAL) -->
+  <div class="modal-backdrop hidden" id="admin-login-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🔐</span>
+          <h3>بەشی پارێزراوی بەڕێوەبەر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('admin-login-modal')">×</button>
+      </div>
+
+      <div class="modal-body" style="text-align: center; padding: 24px;">
+        <div style="font-size: 2.8rem; margin-bottom: 10px;">🛡️</div>
+        <h4 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">چوونەژوورەوەی نهێنی بەڕێوەبەر</h4>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 20px; line-height: 1.6;">
+          ئەم بەشە تایبەتە بە خاوەنی پلاتفۆرمەکە بۆ بینینی داهات و ئامارەکان. تکایە کۆدی نهێنی (PIN) بنووسە:
+        </p>
+
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <input type="password" id="admin-pin-input" class="form-control ltr-input" placeholder="وشەی نهێنی (PIN)" style="text-align: center; font-size: 1.3rem; letter-spacing: 6px; padding: 12px;" required autofocus>
+            <small style="color: #64748b; font-size: 0.75rem; display: block; margin-top: 6px;">کۆدی بنەڕەتی: <strong>..........</strong> (دەتوانیت لە ڕێکخستن بیگۆڕیت)</small>
+          </div>
+
+          <div id="admin-login-error" style="color: #ef4444; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px; display: none;">
+            ⚠️ وشەی نهێنی هەڵەیە! تکایە دووبارەی بکەرەوە.
+          </div>
+
+          <div id="admin-lockout-notice" class="admin-lockout-box" style="display: none; background: #fef2f2; border: 1px solid #f87171; color: #991b1b; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; text-align: right; line-height: 1.5;">
+            <div style="font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+              <span>🛡️ پاراستنی بەرز لە هێرشی هاککردن:</span>
+            </div>
+            <div id="admin-lockout-timer-msg">
+              بەهۆی چەندین هەوڵی هەڵە، چوونەژوورەوە بۆ ماوەی <strong id="admin-lockout-seconds">30</strong> چرکە قفڵکرا. تکایە پشوو بدە.
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px; font-size: 1rem;">
+            <span>چوونەژوورەوە بۆ ژمێریاری و داهات 🔓</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. مۆداڵی چوونەژوورەوە و خۆتۆمارکردنی تایبەتی خاوەن کەپر (OWNER AUTH MODAL) -->
+  <div class="modal-backdrop hidden" id="owner-auth-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🏡</span>
+          <h3>پۆرتالی تایبەتی خاوەن کەپر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('owner-auth-modal')">×</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- دوگمەکانی گۆڕینی تاب: چوونەژوورەوە یان ئەژماری نوێ -->
+        <div class="auth-tabs-row">
+          <button type="button" class="auth-tab-btn active" id="auth-tab-login-btn" onclick="switchAuthTab('login')">
+            🔑 چوونەژوورەوە
+          </button>
+          <button type="button" class="auth-tab-btn" id="auth-tab-register-btn" onclick="switchAuthTab('register')">
+            📝 دروستکردنی ئەژماری نوێ
+          </button>
+        </div>
+
+        <!-- بەشی 1: چوونەژوورەوە (LOGIN) -->
+        <div id="auth-login-section">
+          <p style="font-size: 0.86rem; color: #64748b; margin-bottom: 16px; line-height: 1.6;">
+            ئەگەر پێشتر ئەژمارت هەبووە، تکایە ژمارەی مۆبایل و وشەی نهێنی لێبدە بۆ بەڕێوەبردنی کەپرەکانت:
+          </p>
+
+          <form id="owner-login-form" onsubmit="handleOwnerLogin(event)">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label>ژمارەی مۆبایل: *</label>
+              <input type="tel" id="owner-login-phone" class="form-control ltr-input" placeholder="07708425532" required autocomplete="username">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label>وشەی نهێنی (Password): *</label>
+              <div style="position: relative;">
+                <input type="password" id="owner-login-pass" class="form-control ltr-input" placeholder="••••••••" required autocomplete="current-password" style="padding-left: 42px;">
+                <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('owner-login-pass', this)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.1rem; opacity: 0.6;" title="پیشاندان / شاردنەوە">👁️</button>
+              </div>
+            </div>
+
+            <!-- هۆشداری قفڵبوونی ئەژمار بەهۆی هەڵەی دووبارە (BRUTE FORCE LOCKOUT) -->
+            <div id="owner-lockout-notice" style="display: none; background: #fee2e2; border: 1.5px solid #ef4444; border-radius: 10px; padding: 12px; margin-bottom: 14px; text-align: center; color: #991b1b; font-size: 0.85rem; font-weight: 700;">
+              <span>⛔ هەوڵەکانی چوونەژوورەوە بلۆک کران!</span>
+              <p style="margin: 4px 0 0; font-size: 0.78rem; font-weight: 500;">بەهۆی چەند جارێک هەڵە لێدانی وشەی نهێنی، سیستەم بۆ ماوەی پاراستن قفڵکراوە.</p>
+              <span id="owner-lockout-timer" style="font-weight: 800; font-size: 0.95rem; color: #dc2626; display: block; margin-top: 4px;"></span>
+            </div>
+
+            <div id="owner-login-error" style="color: #ef4444; font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; display: none;">
+              ⚠️ ژمارەی مۆبایل یان وشەی نهێنی هەڵەیە! تکایە دووبارەی بکەرەوە.
+            </div>
+
+            <button type="submit" id="btn-owner-login-submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px; margin-bottom: 12px;">
+              <span>چوونەژوورەوە بۆ پۆرتال 🚀</span>
+            </button>
+
+            <!-- نیشانەی پارێزراوی و سکویریتی پۆرتال -->
+            <div class="owner-security-badge" style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.76rem; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 8px 12px;">
+              <span>🛡️ پۆرتالێکی پارێزراوە بە سیستەمی دژە هێرش (Brute-Force Lockout Defense)</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- بەشی 2: خۆتۆمارکردن (REGISTER) -->
+        <div id="auth-register-section" style="display: none;">
+          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px; line-height: 1.6;">
+            ئەگەر خاوەن کەپریت لە دووکان، بێخاڵ، کونە ماسی، هەورامان یان هەر ناوچەیەکی کوردستان، دەتوانیت لێرە ئەژمار دروست بکەیت:
+          </p>
+
+          <form id="owner-register-form" onsubmit="handleOwnerRegister(event)">
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label>ناوی سیانی خاوەن کەپر: *</label>
+              <input type="text" id="owner-reg-name" class="form-control" placeholder="نموونە: هۆشیار عەلی قادر" required>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label>ژمارەی مۆبایل: *</label>
+                <input type="tel" id="owner-reg-phone" class="form-control ltr-input" placeholder="0770 842 5532" required>
+              </div>
+              <div class="form-group">
+                <label>ناوچەی سەرەکی کەپر: *</label>
+                <select id="owner-reg-region" class="form-control" required>
+                  <option value="دووکان">دووکان</option>
+                  <option value="کونە ماسی">کونە ماسی</option>
+                  <option value="بێخاڵ">بێخاڵ</option>
+                  <option value="گەلی عەلی بەگ">گەلی عەلی بەگ</option>
+                  <option value="بیارە">بیارە</option>
+                  <option value="هەورامان">هەورامان</option>
+                  <option value="ڕواندز">ڕواندز</option>
+                  <option value="چنارۆک">چنارۆک</option>
+                  <option value="ئەحمەد ئاوا">ئەحمەد ئاوا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label>وشەی نهێنی بەهێز: *</label>
+                <div style="position: relative;">
+                  <input type="password" id="owner-reg-pass" class="form-control ltr-input" placeholder="لانی کەم ٦ پیت و ژمارە" minlength="6" required style="padding-left: 42px;">
+                  <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('owner-reg-pass', this)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1.1rem; opacity: 0.6;" title="پیشاندان / شاردنەوە">👁️</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>کۆدی FIB یان ئەژمار: *</label>
+                <input type="text" id="owner-reg-fib" class="form-control ltr-input" placeholder="FIB-XXXX-DUKAN" required>
+              </div>
+            </div>
+
+            <div class="owner-reg-transparency-box" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.82rem; line-height: 1.65;">
+              <strong style="display: block; color: #10b981; margin-bottom: 4px;">🤝 بەڵێنی شەفافیەت بۆ خاوەن کەپرەکان:</strong>
+              <span id="owner-reg-fee-summary">تۆمارکردن بێبەرامبەرە. بۆ هەر حجزێکی سەرکەوتوو تەنها بڕی <strong>٥,٠٠٠ دینار</strong> (یان ڕێژەی دیاریکراو) وەک کرێی خزمەتگوزاری لە گەشتیار وەردەگیرێت و باقی پارەکە ڕاستەوخۆ بۆ خۆت دەبێت.</span>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+              <span>دروستکردنی ئەژمار و کردنەوەی پۆرتال ✨</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مۆداڵی هەڵبژاردنی وێنە لە Unsplash ==================== -->
+  <div class="modal-backdrop hidden" id="unsplash-picker-modal">
+    <div class="modal-card modal-lg" style="max-width: 900px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">📷</span>
+          <h3>گەلەری وێنەکانی Unsplash (سروشتی کوردستان)</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('unsplash-picker-modal')">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 20px;">
+        <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 14px;">
+          لەم بەشەوە دەتوانیت باشترین و بەرزترین کوالێتی وێنەی گونجاو لەگەڵ ناوچە و تایبەتمەندی کەپرەکەت لە Unsplash هەڵبژێریت بە یەک کلیک:
+        </p>
+
+        <!-- فلتەری ناوچەکان -->
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 6px;">
+          <button type="button" class="region-pill active" onclick="filterUnsplashPhotos('گشت', this)">گشت ناوچەکان</button>
+          <button type="button" class="region-pill" onclick="filterUnsplashPhotos('دووکان', this)">دووکان</button>
+          <button type="button" class="region-pill" onclick="filterUnsplashPhotos('کونە ماسی', this)">کونە ماسی</button>
+          <button type="button" class="region-pill" onclick="filterUnsplashPhotos('بێخاڵ', this)">بێخاڵ</button>
+          <button type="button" class="region-pill" onclick="filterUnsplashPhotos('گەلی عەلی بەگ', this)">گەلی عەلی بەگ</button>
+          <button type="button" class="region-pill" onclick="filterUnsplashPhotos('بیارە و هەورامان', this)">هەورامان</button>
+        </div>
+
+        <!-- گەشی وێنەکان -->
+        <div id="unsplash-photos-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; max-height: 480px; overflow-y: auto; padding-left: 4px;">
+          <!-- بە شێوازی داینامیکی پڕدەکرێتەوە -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مۆداڵی فیدباک و پێشنیارەکان (FEEDBACK MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="feedback-modal">
+    <div class="modal-card modal-feedback-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">⭐</span>
+          <h3 data-i18n="feedbackModalTitle">ناردنی فیدباک و پێشنیار</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('feedback-modal')">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 22px;">
+        <p class="modal-subtitle-text" data-i18n="feedbackDesc" style="color: #64748b; font-size: 0.88rem; line-height: 1.6; margin-bottom: 18px;">
+          ڕاوبۆچوونی بەڕێزتان یارمەتیدەرمانە بۆ پێشکەشکردنی باشترین خزمەتگوزاری بۆ گەشتیارانی کوردستان.
+        </p>
+
+        <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)">
+          <!-- دژە بۆت و هاک (Honeypot Security Field) -->
+          <input type="text" name="feedback_hp" id="feedback-hp" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <!-- هەڵبژاردنی جۆری پەیام -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" data-i18n="feedbackTypeLabel" style="font-weight: 700; margin-bottom: 8px; display: block;">جۆری پەیام:</label>
+            <div class="feedback-types-grid">
+              <label class="feedback-type-chip active" id="chip-type-suggestion">
+                <input type="radio" name="feedbackType" value="suggestion" checked onchange="updateFeedbackTypeStyle(this)">
+                <span class="chip-icon">💡</span>
+                <span data-i18n="feedbackTypeSuggestion">پێشنیاری نوێ</span>
+              </label>
+
+              <label class="feedback-type-chip" id="chip-type-issue">
+                <input type="radio" name="feedbackType" value="issue" onchange="updateFeedbackTypeStyle(this)">
+                <span class="chip-icon">⚠️</span>
+                <span data-i18n="feedbackTypeIssue">کێشەی تەکنیکی</span>
+              </label>
+
+              <label class="feedback-type-chip" id="chip-type-compliment">
+                <input type="radio" name="feedbackType" value="compliment" onchange="updateFeedbackTypeStyle(this)">
+                <span class="chip-icon">❤️</span>
+                <span data-i18n="feedbackTypeCompliment">دەستخۆشی</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- هەڵسەنگاندن بە ئەستێرەکان (5 Stars Interactive) -->
+          <div class="form-group" style="margin-bottom: 18px; text-align: center;">
+            <label class="form-label" data-i18n="feedbackRatingLabel" style="font-weight: 700; margin-bottom: 10px; display: block;">هەڵسەنگاندنی ئەزموونی وێبسایتەکە:</label>
+            <div class="star-rating-row" id="feedback-stars-row">
+              <button type="button" class="star-rating-btn active" data-score="1" onclick="setFeedbackRating(1)" aria-label="1 ئەستێرە">★</button>
+              <button type="button" class="star-rating-btn active" data-score="2" onclick="setFeedbackRating(2)" aria-label="2 ئەستێرە">★</button>
+              <button type="button" class="star-rating-btn active" data-score="3" onclick="setFeedbackRating(3)" aria-label="3 ئەستێرە">★</button>
+              <button type="button" class="star-rating-btn active" data-score="4" onclick="setFeedbackRating(4)" aria-label="4 ئەستێرە">★</button>
+              <button type="button" class="star-rating-btn active" data-score="5" onclick="setFeedbackRating(5)" aria-label="5 ئەستێرە">★</button>
+            </div>
+            <div class="rating-mood-label" id="feedback-rating-mood">🌟 نایاب و نایابترینە (5/5)</div>
+          </div>
+
+          <!-- ناوی بەکارهێنەر -->
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" data-i18n="feedbackNameLabel" style="font-weight: 700; margin-bottom: 6px; display: block;">ناوی بەڕێزتان (ئارەزوومەندانە):</label>
+            <input type="text" id="feedback-author-name" class="form-control" placeholder="نموونە: دانا مەحموود" maxlength="60">
+          </div>
+
+          <!-- تێکستی فیدباک -->
+          <div class="form-group" style="margin-bottom: 18px;">
+            <label class="form-label" style="font-weight: 700; margin-bottom: 6px; display: block;">
+              <span data-i18n="feedbackCommentLabel">پەیام و تێبینییەکەت:</span> *
+            </label>
+            <textarea id="feedback-author-comment" class="form-control" rows="4" data-i18n-placeholder="feedbackCommentPlaceholder" placeholder="تکایە هەر تێبینی یان پێشنیارێکت هەیە لێرە بۆمان بنووسە..." required maxlength="1000"></textarea>
+          </div>
+
+          <div class="feedback-security-note">
+            <span class="sec-icon">🔒</span>
+            <span>سیستەمی پارێزراو بە دژە سپام و فلتەری ئاسایش</span>
+          </div>
+
+          <button type="submit" class="btn-primary" id="btn-submit-feedback" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;">
+            <span data-i18n="feedbackSubmitBtn">ناردنی فیدباک بە سەرکەوتوویی ✨</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مۆداڵی چوونەژوورەوە و خۆتۆمارکردنی گەشتیار (TOURIST AUTH MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="tourist-auth-modal">
+    <div class="modal-card tourist-auth-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">👤</span>
+          <h3 data-i18n="touristAuthTitle">هەژماری گەشتیار لە کورد کەپر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('tourist-auth-modal')">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 22px;">
+        <!-- تابەکانی چوونەژوورەوە و دروستکردنی هەژمار -->
+        <div class="auth-tabs-bar" style="margin-bottom: 18px;">
+          <button type="button" class="auth-tab-btn active" id="tourist-tab-login-btn" onclick="switchTouristAuthTab('login')" data-i18n="touristTabLogin">
+            چوونەژوورەوە 🔑
+          </button>
+          <button type="button" class="auth-tab-btn" id="tourist-tab-signup-btn" onclick="switchTouristAuthTab('signup')" data-i18n="touristTabSignup">
+            دروستکردنی هەژمار ✨
+          </button>
+        </div>
+
+        <!-- بەشی ١: چوونەژوورەوەی گەشتیار (LOGIN) -->
+        <div id="tourist-login-section">
+          <form id="tourist-login-form" onsubmit="handleTouristLogin(event)">
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" data-i18n="touristPhoneLabel">ژمارەی مۆبایل (وەک ناوی بەکارهێنەر):</label>
+              <input type="tel" id="tourist-login-phone" class="form-control ltr-input" placeholder="0770 842 5532" required maxlength="20" autocomplete="tel">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" data-i18n="touristPasswordLabel">وشەی نهێنی (Password):</label>
+              <div class="password-input-wrap">
+                <input type="password" id="tourist-login-pass" class="form-control ltr-input" placeholder="••••••••" required maxlength="64" autocomplete="current-password">
+                <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('tourist-login-pass', this)" aria-label="پیشاندان">👁️</button>
+              </div>
+            </div>
+
+            <div id="tourist-login-error" class="auth-error-msg" style="display: none;"></div>
+
+            <div id="tourist-lockout-notice" class="admin-lockout-box" style="display: none; background: #fef2f2; border: 1px solid #f87171; color: #991b1b; padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; line-height: 1.5;">
+              <strong>🛡️ سیستەمی پاراستن لە هاککردن:</strong>
+              <div>بەهۆی چەندین هەوڵی هەڵە، چوونەژوورەوە بۆ ماوەی <strong id="tourist-lockout-seconds">30</strong> چرکە ڕاگیرا.</div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-tourist-login-submit" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;">
+              <span data-i18n="touristLoginSubmit">چوونەژوورەوە بۆ هەژمار 🔓</span>
+            </button>
+          </form>
+
+          <div class="tourist-guest-note" data-i18n="touristGuestNote">
+            💡 تێبینی: دروستکردنی هەژمار ئارەزوومەندانەیە؛ دەتوانیت بێ هەژماریش کەپر حجز بکەیت.
+          </div>
+        </div>
+
+        <!-- بەشی ٢: خۆتۆمارکردنی گەشتیاری نوێ (SIGN UP) -->
+        <div id="tourist-signup-section" style="display: none;">
+          <div class="tourist-bonus-banner" data-i18n="touristSignupBonus">
+            🎁 دیاری بەخێرهاتن: ڕاستەوخۆ ١٠٠ خاڵی دڵسۆزی دەچێتە سەر هەژمارەکەت و لە حجزدا زانیارییەکانت بە خۆکاری پڕدەبنەوە!
+          </div>
+
+          <form id="tourist-signup-form" onsubmit="handleTouristSignup(event)">
+            <!-- دژە بۆت (Anti-Bot Honeypot) -->
+            <input type="text" name="tourist_auth_hp" id="tourist-auth-hp" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label class="form-label"><span data-i18n="touristFullNameLabel">ناوی تەواو (سیانی یان دووانی):</span> *</label>
+              <input type="text" id="tourist-reg-name" class="form-control" placeholder="نموونە: هێمن ئەحمەد کەریم" required maxlength="60" autocomplete="name">
+            </div>
+
+            <div class="form-row" style="margin-bottom: 12px;">
+              <div class="form-group">
+                <label class="form-label"><span data-i18n="touristPhoneLabel">ژمارەی مۆبایل:</span> *</label>
+                <input type="tel" id="tourist-reg-phone" class="form-control ltr-input" placeholder="0770 842 5532" required maxlength="20" autocomplete="tel">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><span data-i18n="touristCityLabel">شار یان پارێزگا:</span> *</label>
+                <select id="tourist-reg-city" class="form-control" required>
+                  <option value="سلێمانی">سلێمانی / السليمانية</option>
+                  <option value="هەولێر">هەولێر / أربيل</option>
+                  <option value="دهۆک">دهۆک / دهوك</option>
+                  <option value="هەڵەبجە">هەڵەبجە / حلبجة</option>
+                  <option value="کەرکووک">کەرکووک / كركوك</option>
+                  <option value="بەغدا">بەغدا / بغداد</option>
+                  <option value="شارەکانی تر">شارەکانی تر / مدن أخرى</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 10px;">
+              <label class="form-label"><span data-i18n="touristPasswordLabel">وشەی نهێنی (Password):</span> *</label>
+              <div class="password-input-wrap">
+                <input type="password" id="tourist-reg-pass" class="form-control ltr-input" placeholder="لانی کەم 6 پیت یان ژمارە" required minlength="6" maxlength="64" oninput="updatePasswordStrengthUI(this.value)" autocomplete="new-password">
+                <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('tourist-reg-pass', this)" aria-label="پیشاندان">👁️</button>
+              </div>
+              <!-- پێوانەی هێزی وشەی نهێنی (Password Strength Meter) -->
+              <div class="pwd-strength-wrap" id="pwd-strength-wrap" style="display: none;">
+                <div class="pwd-strength-track">
+                  <div class="pwd-strength-fill" id="pwd-strength-fill"></div>
+                </div>
+                <span class="pwd-strength-label" id="pwd-strength-label"></span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label"><span data-i18n="touristConfirmPwdLabel">دڵنیاکردنەوەی وشەی نهێنی:</span> *</label>
+              <div class="password-input-wrap">
+                <input type="password" id="tourist-reg-confirm" class="form-control ltr-input" placeholder="وشەی نهێنی دووبارە بنووسەوە" required minlength="6" maxlength="64" autocomplete="new-password">
+                <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('tourist-reg-confirm', this)" aria-label="پیشاندان">👁️</button>
+              </div>
+            </div>
+
+            <div id="tourist-signup-error" class="auth-error-msg" style="display: none;"></div>
+
+            <div class="feedback-security-note" style="margin-bottom: 12px;">
+              <span>🔐</span>
+              <span>وشەی نهێنیت بە تەکنەلۆژیای SHA-256 هاش و پارێزراو دەکرێت</span>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 13px; font-size: 1rem;">
+              <span data-i18n="touristSignupSubmit">دروستکردنی هەژمار و وەرگرتنی ١٠٠ خاڵ ✨</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مۆداڵی پڕۆفایلی گەشتیار و خاڵەکان (TOURIST PROFILE MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="tourist-profile-modal">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">👑</span>
+          <h3 data-i18n="touristProfileTitle">پڕۆفایلی گەشتیار و خاڵەکانی دڵسۆزی</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('tourist-profile-modal')">×</button>
+      </div>
+
+      <div class="modal-body" style="padding: 22px;">
+        <!-- سەرپەڕەی پڕۆفایل -->
+        <div class="profile-hero-box">
+          <div class="profile-avatar-lg" id="profile-avatar-letter">ک</div>
+          <div class="profile-hero-info">
+            <h4 id="profile-display-name">ناوی گەشتیار</h4>
+            <div class="profile-meta-row">
+              <span id="profile-display-phone" class="ltr-text">0770 842 5532</span>
+              <span>•</span>
+              <span id="profile-display-city">سلێمانی</span>
+            </div>
+            <span class="profile-tier-badge" id="profile-tier-badge">🌿 گەشتیاری برۆنزی</span>
+          </div>
+        </div>
+
+        <!-- کارتی پێشکەوتنی خاڵەکانی دڵسۆزی (Loyalty Progress) -->
+        <div class="loyalty-progress-card">
+          <div class="loyalty-top-row">
+            <span style="font-weight: 800; color: #0f172a;">⭐ <span id="profile-points-val">100</span> <span data-i18n="touristPointsLabel">خاڵی دڵسۆزی</span></span>
+            <span class="loyalty-next-hint" id="profile-next-tier-hint">200 خاڵ بۆ پلەی زیوین</span>
+          </div>
+          <div class="loyalty-bar-track">
+            <div class="loyalty-bar-fill" id="profile-loyalty-bar" style="width: 50%;"></div>
+          </div>
+          <p class="loyalty-rule-text" data-i18n="touristPointsRule">
+            چۆن خاڵ کۆبکەمەوە؟ +١٠٠ خاڵ لە خۆتۆمارکردن، +٥٠ خاڵ لە هەر حجزێک، +٢٠ خاڵ لە ناردنی فیدباک!
+          </p>
+        </div>
+
+        <!-- ئامارە خێراکان -->
+        <div class="profile-stats-grid">
+          <div class="profile-stat-box" onclick="closeModal('tourist-profile-modal'); openMyBookingsModal();">
+            <span class="pstat-icon">📅</span>
+            <strong id="profile-bookings-count">0</strong>
+            <span data-i18n="touristBookingsStat">حجزەکانم</span>
+          </div>
+          <div class="profile-stat-box" onclick="closeModal('tourist-profile-modal'); openFavoritesModal();">
+            <span class="pstat-icon">❤️</span>
+            <strong id="profile-favs-count">0</strong>
+            <span data-i18n="touristFavsStat">دڵخوازەکانم</span>
+          </div>
+          <div class="profile-stat-box">
+            <span class="pstat-icon">🎁</span>
+            <strong id="profile-points-stat">100</strong>
+            <span data-i18n="touristPointsStat">کۆی خاڵەکانم</span>
+          </div>
+        </div>
+
+        <!-- نوێکردنەوەی زانیارییەکانی پڕۆفایل -->
+        <form id="tourist-profile-edit-form" onsubmit="handleTouristProfileUpdate(event)" class="profile-edit-section">
+          <h5 class="profile-section-heading" data-i18n="touristEditSectionTitle">نوێکردنەوەی زانیاری پڕۆفایل</h5>
+          <div class="form-row" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label class="form-label" data-i18n="touristFullNameLabel">ناوی تەواو:</label>
+              <input type="text" id="profile-edit-name" class="form-control" required maxlength="60">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="touristCityLabel">شار یان پارێزگا:</label>
+              <select id="profile-edit-city" class="form-control">
+                <option value="سلێمانی">سلێمانی / السليمانية</option>
+                <option value="هەولێر">هەولێر / أربيل</option>
+                <option value="دهۆک">دهۆک / دهوك</option>
+                <option value="هەڵەبجە">هەڵەبجە / حلبجة</option>
+                <option value="کەرکووک">کەرکووک / كركوك</option>
+                <option value="بەغدا">بەغدا / بغداد</option>
+                <option value="شارەکانی تر">شارەکانی تر / مدن أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn-primary" style="flex: 1; justify-content: center;">
+              <span data-i18n="touristSaveProfileBtn">پاشەکەوتکردنی گۆڕانکارییەکان 💾</span>
+            </button>
+            <button type="button" class="btn-logout-danger" onclick="logoutTourist()">
+              <span>🚪</span>
+              <span data-i18n="touristLogoutBtn">دەرچوون</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING GLASSMORPHIC BOTTOM NAV ==================== -->
+  <nav class="tripal-bottom-nav" id="tripal-bottom-nav" aria-label="ناڤیگەیشنی خوارەوە">
+    <button type="button" class="bnav-item active" data-bnav="home" onclick="switchBottomTab('home', this)">
+      <span class="bnav-icon">🧭</span>
+      <span class="bnav-label" data-i18n="bnavHome">سەرەکی</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="map" onclick="switchBottomTab('map', this)">
+      <span class="bnav-icon">🗺️</span>
+      <span class="bnav-label" data-i18n="bnavMap">نەخشە</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="reels" onclick="switchBottomTab('reels', this)">
+      <span class="bnav-icon">🎬</span>
+      <span class="bnav-label" data-i18n="bnavReels">ڤیدیۆی ڕیلز</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="bookings" onclick="switchBottomTab('bookings', this)">
+      <span class="bnav-icon">🎟️</span>
+      <span class="bnav-label" data-i18n="bnavBookings">تۆمارەکان</span>
+    </button>
+    <button type="button" class="bnav-item" data-bnav="profile" onclick="switchBottomTab('profile', this)">
+      <span class="bnav-icon">👤</span>
+      <span class="bnav-label" data-i18n="bnavProfile">پڕۆفایل</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 9. مۆداڵی پلانکردنی گەشت (TRIP PLANNER MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="trip-planner-modal">
+    <div class="modal-card modal-lg" style="max-width: 620px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🧭</span>
+          <h3 data-i18n="plannerModalTitle">گەشتەکەت پلان بکە</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('trip-planner-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 22px;">
+        <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;" data-i18n="plannerModalDesc">
+          حەزت لە چ جۆرە گەشتێکە؟ زانیارییەکان هەڵبژێرە بۆ ئەوەی باشترین کەپر و بەرنامەت بۆ بدۆزینەوە:
+        </p>
+        <div class="form-row" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="plannerRegionLabel">ناوچەی دڵخواز:</label>
+            <select id="planner-region" class="form-control">
+              <option value="گشت ناوچەکان">هەموو کوردستان</option>
+              <option value="دووکان">دووکان</option>
+              <option value="کونە ماسی">کونە ماسی</option>
+              <option value="بێخاڵ">بێخاڵ</option>
+              <option value="گەلی عەلی بەگ">گەلی عەلی بەگ</option>
+              <option value="هەورامان">هەورامان</option>
+              <option value="بیارە">بیارە</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="plannerGuestsLabel">ژمارەی کەسەکان:</label>
+            <select id="planner-guests" class="form-control">
+              <option value="4">٢ بۆ ٥ کەس</option>
+              <option value="8">٦ بۆ ١٠ کەس</option>
+              <option value="12">١٠+ کەس</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label" data-i18n="plannerStyleLabel">شێوازی گەشت:</label>
+            <select id="planner-style" class="form-control">
+              <option value="family">👨‍👩‍👧‍👦 خێزانی و ئارام</option>
+              <option value="friends">🔥 هاوڕێیان و مەلەوانی</option>
+              <option value="adventure">⛰️ سەرکێشی و شاخاوی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="plannerDurationLabel">ماوەی گەشت:</label>
+            <select id="planner-duration" class="form-control">
+              <option value="1">☀️ یەک ڕۆژ (بەیانی تا ئێوارە)</option>
+              <option value="2">🌙 ٢ ڕۆژ و ١ شەو</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label" data-i18n="plannerBudgetLabel">بودجەی ئەو ڕۆژە (دینار):</label>
+          <select id="planner-budget" class="form-control">
+            <option value="40000">40,000 IQD</option>
+            <option value="60000" selected>60,000 IQD</option>
+            <option value="150000">150,000+ IQD (VIP)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 18px;" onclick="generateTripPlan()">
+          <span data-i18n="plannerSubmitBtn">دروستکردنی پلان و پیشاندانی پێشنیارەکان ✨</span>
+        </button>
+        <div id="trip-planner-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 12. مۆداڵی ڕووخسار (APPEARANCE BOTTOM SHEET: SYSTEM / LIGHT / DARK) ==================== -->
+  <div class="modal-backdrop hidden" id="appearance-modal" onclick="if(event.target===this) closeModal('appearance-modal')">
+    <div class="modal-card appearance-sheet-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🌗</span>
+          <h3 data-i18n="appearanceModalTitle">ڕووخسار</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('appearance-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 12px 18px 22px;">
+        <button type="button" class="appearance-option-row" data-mode="system" onclick="setThemeAppearance('system')">
+          <span data-i18n="appearanceSystem">سیستەم</span>
+          <span class="appearance-check" id="check-app-system">✓</span>
+        </button>
+        <button type="button" class="appearance-option-row" data-mode="light" onclick="setThemeAppearance('light')">
+          <span data-i18n="appearanceLight">ڕووناک</span>
+          <span class="appearance-check" id="check-app-light">✓</span>
+        </button>
+        <button type="button" class="appearance-option-row" data-mode="dark" onclick="setThemeAppearance('dark')">
+          <span data-i18n="appearanceDark">تاریک</span>
+          <span class="appearance-check" id="check-app-dark">✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. مۆداڵی ڤیدیۆی ڕیلز و ستۆری (REELS VIEWER MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="reels-viewer-modal">
+    <div class="modal-card reels-modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🎬</span>
+          <h3 id="reel-modal-title" data-i18n="reelsPageTitle">ڤیدیۆی ڕیلز و دیمەنەکان</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('reels-viewer-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 16px;">
+        <div id="reels-viewer-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 11. مۆداڵی ئاگادارکردنەوە و ئۆفەرەکان (ALERTS MODAL) ==================== -->
+  <div class="modal-backdrop hidden" id="alerts-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🔔</span>
+          <h3 data-i18n="alertsTitle">ئاگادارکردنەوە و ئۆفەرەکان</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('alerts-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 18px;" id="alerts-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PWA INSTALL & UPDATE BANNERS ==================== -->
+  <div class="pwa-install-banner hidden" id="pwa-install-banner" role="dialog" aria-label="دابەزاندنی ئەپی کورد کەپر">
+    <img src="icons/icon-192.png" alt="کورد کەپر" class="pwa-banner-icon">
+    <div class="pwa-banner-text">
+      <strong data-i18n="pwaInstallTitle">ئەپی کورد کەپر دابەزێنە</strong>
+      <span data-i18n="pwaInstallSub">بۆ خێرایی زیاتر و کردنەوەی بێ ئینتەرنێت بیخە سەر شاشەی مۆبایلەکەت</span>
+    </div>
+    <div class="pwa-banner-actions">
+      <button type="button" class="btn-pwa-install" onclick="triggerPwaInstall()" data-i18n="pwaInstallBtn">دابەزاندن</button>
+      <button type="button" class="btn-pwa-dismiss" onclick="dismissPwaInstallBanner()" aria-label="داخستن">×</button>
+    </div>
+  </div>
+
+  <div class="pwa-update-banner hidden" id="pwa-update-banner" role="status" aria-live="polite">
+    <span data-i18n="pwaUpdateMsg">وەشانێکی نوێی کورد کەپر ئامادەیە</span>
+    <button type="button" class="btn-pwa-update" onclick="applyPwaUpdate()" data-i18n="pwaUpdateBtn">نوێکردنەوە</button>
+  </div>
+
+  <!-- ==================== iOS SAFARI INSTALL GUIDE MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="ios-install-modal" onclick="if(event.target===this) closeModal('ios-install-modal')">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">📲</span>
+          <h3 data-i18n="iosInstallTitle">دابەزاندن لەسەر ئایفۆن و ئایپاد</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('ios-install-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 20px;">
+        <p data-i18n="iosInstallIntro" style="font-size: 0.9rem; line-height: 1.7; margin-bottom: 14px;">
+          بۆ ئەوەی کورد کەپر وەک ئەپێکی سەربەخۆ لەسەر شاشەی سەرەکی دابنێیت، ئەم هەنگاوانە جێبەجێ بکە:
+        </p>
+        <div class="ios-install-steps">
+          <div class="ios-step-item" data-i18n="iosInstallStep1">١. لە خوارەوەی Safari کلیک لە دوگمەی هاوبەشکردن (Share) بکە.</div>
+          <div class="ios-step-item" data-i18n="iosInstallStep2">٢. لە لیستەکەدا «Add to Home Screen» هەڵبژێرە.</div>
+          <div class="ios-step-item" data-i18n="iosInstallStep3">٣. لە سەرەوە کلیک لە «Add» بکە — تەواو!</div>
+        </div>
+        <button type="button" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 16px;" onclick="closeModal('ios-install-modal')" data-i18n="iosInstallClose">
+          باشە، تێگەیشتم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LANGUAGE CHOOSER MODAL (KU / AR / EN) ==================== -->
+  <div class="modal-backdrop hidden" id="language-modal" onclick="if(event.target===this) closeModal('language-modal')">
+    <div class="modal-card appearance-sheet-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">🌐</span>
+          <h3 data-i18n="langModalTitle">هەڵبژاردنی زمان</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('language-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 12px 18px 22px;">
+        <button type="button" class="appearance-option-row" data-lang="ku" onclick="switchLanguage('ku')">
+          <span>☀️ کوردی (سۆرانی)</span>
+          <span class="appearance-check" id="check-lang-ku">✓</span>
+        </button>
+        <button type="button" class="appearance-option-row" data-lang="ar" onclick="switchLanguage('ar')">
+          <span>🌴 العربية</span>
+          <span class="appearance-check" id="check-lang-ar">✓</span>
+        </button>
+        <button type="button" class="appearance-option-row" data-lang="en" onclick="switchLanguage('en')">
+          <span>🌍 English</span>
+          <span class="appearance-check" id="check-lang-en">✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UNIVERSAL MOBILE-APP INSTALL MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="pwa-install-guide-modal" onclick="if(event.target===this) closeModal('pwa-install-guide-modal')">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">📲</span>
+          <h3 data-i18n="pwaGuideTitle">ئەپی کورد کەپر دابەزێنە</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('pwa-install-guide-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 18px;">
+        <div class="pwa-guide-hero">
+          <img src="icons/icon-192.png" alt="Kurd Cabin">
+          <div>
+            <strong data-i18n="brandTitle">کورد کەپر</strong>
+            <p data-i18n="pwaGuideSubtitle">وەک بەرنامەیەکی ڕەسەن لەسەر شاشەی مۆبایلەکەت دایبنێ — خێرا، بێ کێشە و بە ئۆفلاینیش کاردەکات.</p>
+          </div>
+        </div>
+        <div id="pwa-install-guide-body"></div>
+        <button type="button" class="btn-secondary" style="width: 100%; justify-content: center; margin-top: 14px;" onclick="closeModal('pwa-install-guide-modal')" data-i18n="iosInstallClose">
+          باشە، تێگەیشتم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL & POLICIES MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="legal-modal" onclick="if(event.target===this) closeModal('legal-modal')">
+    <div class="modal-card modal-lg" style="max-width: 660px;">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge-icon">⚖️</span>
+          <h3 data-i18n="legalModalTitle">یاسا و سیاسەتەکانی کورد کەپر</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('legal-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 18px 22px;">
+        <div class="legal-tabs">
+          <button type="button" class="legal-tab-btn active" data-ltab="privacy" onclick="switchLegalTab('privacy')" data-i18n="legalTabPrivacy">پاراستنی نهێنی</button>
+          <button type="button" class="legal-tab-btn" data-ltab="terms" onclick="switchLegalTab('terms')" data-i18n="legalTabTerms">مەرجەکان</button>
+          <button type="button" class="legal-tab-btn" data-ltab="cancel" onclick="switchLegalTab('cancel')" data-i18n="legalTabCancel">هەڵوەشاندنەوەی حجز</button>
+        </div>
+        <div id="legal-modal-content" class="legal-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KURDBOT SMART AI CONCIERGE ==================== -->
+  <button type="button" id="kurdbot-fab" class="kurdbot-fab" onclick="toggleKurdBot()" aria-label="یاریدەدەری زیرەکی کورد کەپر">
+    <img src="icons/kurdbot-avatar.jpg" alt="KurdBot" class="kurdbot-fab-img" width="56" height="56">
+    <span class="kurdbot-pulse"></span>
+  </button>
+
+  <aside id="kurdbot-panel" class="kurdbot-panel hidden" role="dialog" aria-label="کوردبۆت - یاریدەدەری زیرەک">
+    <div class="kurdbot-header">
+      <div class="kurdbot-header-info">
+        <img src="icons/kurdbot-avatar.jpg" alt="KurdBot" class="kurdbot-avatar-img" width="40" height="40">
+        <div>
+          <strong data-i18n="botTitle">کوردبۆت | یاریدەدەری زیرەک</strong>
+          <small data-i18n="botSubtitle">وەڵامی خێرای کوردی و عەرەبی • ٢٤/٧</small>
+        </div>
+      </div>
+      <div class="kurdbot-header-actions">
+        <button type="button" class="kurdbot-reset-btn" onclick="resetKurdBotChat()" title="دەستپێکردنەوەی گفتوگۆ" aria-label="دەستپێکردنەوەی گفتوگۆ">↺</button>
+        <button type="button" class="kurdbot-close-btn" onclick="toggleKurdBot()" aria-label="داخستن">×</button>
+      </div>
+    </div>
+
+    <div id="kurdbot-messages" class="kurdbot-messages"></div>
+
+    <div class="kurdbot-quick-bar">
+      <button type="button" onclick="startKurdBotWizard()" data-i18n="botChipWizard">🧭 هەڵبژاردنی زیرەک</button>
+      <button type="button" onclick="sendKurdBotQuick('compare')" data-i18n="botChipCompare">⚖️ بەراورد</button>
+      <button type="button" onclick="sendKurdBotQuick('mybookings')" data-i18n="botChipMyBookings">🎫 حجزەکەم</button>
+      <button type="button" onclick="sendKurdBotQuick('dukan')" data-i18n="botChipDukan">دووکان</button>
+      <button type="button" onclick="sendKurdBotQuick('family')" data-i18n="botChipFamily">خێزانی</button>
+      <button type="button" onclick="sendKurdBotQuick('cheap')" data-i18n="botChipCheap">هەرزان</button>
+      <button type="button" onclick="sendKurdBotQuick('deposit')" data-i18n="botChipDeposit">پێشەکی ٥ هەزار</button>
+      <button type="button" onclick="sendKurdBotQuick('agent')" data-i18n="botChipAgent">واتسئەپ 💬</button>
+    </div>
+
+    <form class="kurdbot-input-row" onsubmit="sendKurdBotMessage(event)">
+      <button type="button" id="kurdbot-voice-btn" class="kurdbot-voice-btn" onclick="toggleKurdBotVoice()" data-i18n-title="botVoiceLabel" title="گەڕانی دەنگی" aria-label="Voice input">🎤</button>
+      <input type="text" id="kurdbot-input" autocomplete="off" data-i18n-placeholder="botPlaceholder" placeholder="پرسیارێک بنووسە یان داوای کەپر بکە...">
+      <button type="submit" class="kurdbot-send-btn" aria-label="ناردن">➤</button>
+    </form>
+  </aside>
+
+  <!-- فایلی سکریپتەکان -->
+  <script src="js/translations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/monitor.js"></script>
+  <script src="js/media-cdn.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tripal-features.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sealBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071b2d" />
+      <stop offset="60%" stop-color="#0b2c3d" />
+      <stop offset="100%" stop-color="#043224" />
+    </linearGradient>
+    <linearGradient id="goldSealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="emeraldSealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="riverSealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <filter id="sealShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- چەقی دەرەوەی مۆری ئەکادیمی (Academic Outer Seal) -->
+  <circle cx="250" cy="250" r="236" fill="url(#sealBgGrad)" filter="url(#sealShadow)" />
+  <circle cx="250" cy="250" r="226" fill="none" stroke="url(#goldSealGrad)" stroke-width="4" />
+  <circle cx="250" cy="250" r="218" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6" />
+  <circle cx="250" cy="250" r="172" fill="none" stroke="url(#goldSealGrad)" stroke-width="3" />
+
+  <!-- دەقی سووڕاوەی بازنەیی ئەکادیمی (Circular Text) -->
+  <path id="textPathTop" d="M 85 250 A 165 165 0 0 1 415 250" fill="none" />
+  <path id="textPathBottom" d="M 415 250 A 165 165 0 0 1 85 250" fill="none" />
+
+  <text font-family="'Vazirmatn', sans-serif" font-size="20" font-weight="900" fill="#ffffff" letter-spacing="4">
+    <textPath href="#textPathTop" startOffset="50%" text-anchor="middle">
+      ★ کورد کەپر • KURD CABIN ★
+    </textPath>
+  </text>
+
+  <text font-family="'Vazirmatn', sans-serif" font-size="14" font-weight="700" fill="url(#goldSealGrad)" letter-spacing="3">
+    <textPath href="#textPathBottom" startOffset="50%" text-anchor="middle">
+      پلاتفۆرمی فەرمی گەشتیاری • EST. 2026
+    </textPath>
+  </text>
+
+  <!-- دڵی نێوەندی مۆرەکە (Center Inner Crest) -->
+  <circle cx="250" cy="250" r="162" fill="#091322" />
+  <circle cx="250" cy="250" r="160" fill="none" stroke="url(#emeraldSealGrad)" stroke-width="2" opacity="0.5" />
+
+  <!-- خۆری زێڕینی ٢١ تیشکی کوردستان لە ئاسۆ -->
+  <g transform="translate(250, 190)">
+    <circle cx="0" cy="0" r="28" fill="url(#goldSealGrad)" />
+    <!-- هەندێک لە تیشکە تیژەکانی خۆر -->
+    <path d="M 0 -42 L 3 -32 L -3 -32 Z" fill="#f59e0b" />
+    <path d="M 30 -30 L 26 -20 L 20 -24 Z" fill="#f59e0b" />
+    <path d="M 42 0 L 32 3 L 32 -3 Z" fill="#f59e0b" />
+    <path d="M -42 0 L -32 3 L -32 -3 Z" fill="#f59e0b" />
+    <path d="M -30 -30 L -20 -26 L -24 -20 Z" fill="#f59e0b" />
+    <path d="M 16 -38 L 16 -28 L 10 -30 Z" fill="#f59e0b" />
+    <path d="M -16 -38 L -10 -30 L -16 -28 Z" fill="#f59e0b" />
+  </g>
+
+  <!-- چیا ئەندازەییەکان بە بەفری لووتکە -->
+  <polygon points="120,295 210,180 290,295" fill="#047857" opacity="0.9" />
+  <polygon points="210,180 190,210 205,205 210,218 218,205 230,210" fill="#ffffff" />
+
+  <polygon points="210,295 295,160 380,295" fill="#065f46" />
+  <polygon points="295,160 275,195 288,190 295,202 305,190 315,195" fill="#ffffff" />
+
+  <!-- کەپری دارینی ئەکادیمی لە چەقی مۆرەکە (A-Frame Cabin Crest) -->
+  <g transform="translate(250, 248)">
+    <!-- پایەکان لەسەر ئاو -->
+    <rect x="-42" y="32" width="6" height="24" rx="2" fill="url(#goldSealGrad)" />
+    <rect x="36" y="32" width="6" height="24" rx="2" fill="url(#goldSealGrad)" />
+    <rect x="-3" y="32" width="6" height="24" rx="2" fill="url(#goldSealGrad)" />
+    <!-- سەکۆی دارین -->
+    <rect x="-56" y="28" width="112" height="7" rx="3" fill="url(#goldSealGrad)" />
+
+    <!-- سێگۆشەی کەپرەکە -->
+    <polygon points="0,-48 -44,28 44,28" fill="#0a192f" stroke="url(#goldSealGrad)" stroke-width="4" stroke-linejoin="round" />
+    <!-- پەنجەرەی شووشەیی شین -->
+    <polygon points="0,-32 -28,22 28,22" fill="url(#riverSealGrad)" opacity="0.9" />
+    <line x1="0" y1="-32" x2="0" y2="22" stroke="#ffffff" stroke-width="1.5" />
+    <line x1="-16" y1="4" x2="16" y2="4" stroke="#ffffff" stroke-width="1.5" />
+  </g>
+
+  <!-- شەپۆلە شینەکانی ئاوی سازگاری کوردستان -->
+  <path d="M 125 310 C 180 295, 220 325, 275 310 C 320 295, 350 315, 375 310" fill="none" stroke="url(#riverSealGrad)" stroke-width="5" stroke-linecap="round" />
+  <path d="M 145 328 C 195 315, 240 338, 290 325 C 330 315, 345 330, 360 325" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.75" />
+
+  <!-- لقە زەیتوونی ئەکادیمی (Academic Laurel Wreath) لە چەپ و ڕاست -->
+  <g fill="url(#goldSealGrad)">
+    <!-- لای چەپ -->
+    <path d="M 115 250 Q 120 230 110 215 Q 125 225 125 245 Z" />
+    <path d="M 110 270 Q 112 250 102 238 Q 118 245 120 265 Z" />
+    <path d="M 116 290 Q 115 272 106 262 Q 122 268 126 285 Z" />
+    <!-- لای ڕاست -->
+    <path d="M 385 250 Q 380 230 390 215 Q 375 225 375 245 Z" />
+    <path d="M 390 270 Q 388 250 398 238 Q 382 245 380 265 Z" />
+    <path d="M 384 290 Q 385 272 394 262 Q 378 268 374 285 Z" />
+  </g>
+
+  <!-- ئەستێرەی ٥ پەڕی زێڕین لە خوارەوە -->
+  <polygon points="250,380 254,390 265,391 257,398 260,409 250,403 240,409 243,398 235,391 246,390" fill="url(#goldSealGrad)" />
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="waveGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="glowGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+
+  <!-- چوارچێوەی نەرم (Squircle) -->
+  <rect width="500" height="500" rx="110" fill="#0f172a" />
+
+  <!-- هێڵی سەرەکی: بانی کەپر کە دەگۆڕێت بۆ شەپۆلی ئاو (Fluid Icon) -->
+  <g transform="translate(50, 40)">
+    <!-- بانی تیژی کەپری مۆدێرن -->
+    <path d="M 60 220 L 200 90 L 340 220" fill="none" stroke="url(#waveGrad4)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- شەپۆلی شینی ڕووباری ژێر کەپرەکە -->
+    <path d="M 40 280 C 120 220, 160 320, 240 260 C 290 220, 330 290, 360 270" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" />
+    <path d="M 80 330 C 150 290, 190 350, 260 320 C 300 300, 330 330, 350 320" fill="none" stroke="#059669" stroke-width="14" stroke-linecap="round" opacity="0.8" />
+
+    <!-- خاڵی پرشنگداری خۆر/گەشتیار لە چەقی کەپرەکە -->
+    <circle cx="200" cy="180" r="28" fill="url(#glowGrad4)" />
+    <!-- ئاوێنەبوونەوەی تیشک -->
+    <circle cx="200" cy="180" r="38" fill="none" stroke="#f59e0b" stroke-width="3" opacity="0.4" />
+  </g>
+
+  <!-- ناوی کورد کەپر بە فۆنتی مۆدێرنی ئەپڵیکەیشن -->
+  <text x="250" y="420" font-family="'Vazirmatn', sans-serif" font-size="36" font-weight="900" fill="#f8fafc" text-anchor="middle" letter-spacing="1">
+    کورد کەپر
+  </text>
+  <text x="250" y="450" font-family="'Vazirmatn', sans-serif" font-size="13" font-weight="700" fill="#38bdf8" text-anchor="middle" letter-spacing="3">
+    KURD CABIN APP
+  </text>
+</svg>

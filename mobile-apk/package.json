@@ -1,0 +1,22 @@
+{
+  "name": "kurd-cabin-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kurd Cabin (کورد کەپر) Direct Android APK Packaging with Capacitor 6",
+  "scripts": {
+    "prepare:web": "powershell -ExecutionPolicy Bypass -File ./prepare-web.ps1",
+    "init:android": "npx cap add android",
+    "sync": "npx cap sync android",
+    "open:android": "npx cap open android",
+    "build:debug": "cd android && gradlew.bat assembleDebug",
+    "build:release": "cd android && gradlew.bat assembleRelease",
+    "apk": "powershell -ExecutionPolicy Bypass -File ./build-apk.ps1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
